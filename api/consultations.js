@@ -21,12 +21,11 @@ function validText(text, limit) {
   return typeof text === 'string' && text.trim().length > 0 && text.length <= limit && !/[\x00-\x1f\x7f]/.test(text)
 }
 
-function makeMessage(data, from, to) {
+function makeMessage(data, from) {
   const { date, time, topic, name, email, practice, phone } = data
   const when = `${displayDate(date)} at ${displayTime(time)}`
   return {
     from: { name: 'MedBiz Pluse', address: from },
-    to: { address: to },
     replyTo: { address: email.trim() },
     subject: `Consultation request – ${topic} – ${when} CT`,
     text: [
@@ -45,13 +44,16 @@ function makeMessage(data, from, to) {
 
 export function createBookingHandler(env, createTransport = nodemailer.createTransport) {
   const attempts = new Map()
-  const user = env.SMTP_USER?.trim()
-  const recipient = env.BOOKING_TO?.trim() || user
+  const user = (env.GMAIL_ADDRESS || env.SMTP_USER)?.trim()
+  const recipients = (env.BOOKING_TO || 'ukashacoder@gmail.com,medbizpluse@gmail.com')
+    .split(',').map(address => address.trim()).filter(Boolean)
   const port = Number(env.SMTP_PORT || 465)
-  const configured = user && emailAddress.test(user) && emailAddress.test(recipient) && env.SMTP_APP_PASSWORD
+  const password = env.GMAIL_APP_PASSWORD || env.SMTP_APP_PASSWORD
+  const configured = user && emailAddress.test(user) && recipients.length > 0 &&
+    recipients.every(address => emailAddress.test(address)) && password
   const transport = configured && createTransport({
     host: env.SMTP_HOST || 'smtp.gmail.com', port, secure: port === 465, requireTLS: true,
-    auth: { user, pass: env.SMTP_APP_PASSWORD },
+    auth: { user, pass: password },
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
     disableFileAccess: true, disableUrlAccess: true,
   })
@@ -94,8 +96,15 @@ export function createBookingHandler(env, createTransport = nodemailer.createTra
     attempts.set(ip, entry)
 
     try {
-      const result = await transport.sendMail(makeMessage(data, user, recipient))
-      if (!result.accepted?.length) return reply(502, 'We couldn’t send your request. Please try again or call us.')
+      const result = await transport.sendMail({
+        ...makeMessage(data, user),
+        to: recipients,
+      })
+      const accepted = new Set((result.accepted || []).map(value =>
+        typeof value === 'string' ? value.toLowerCase() : value.address?.toLowerCase()))
+      if (!recipients.every(address => accepted.has(address.toLowerCase()))) {
+        return reply(502, 'We couldn’t deliver your request to every inbox. Please call us to schedule.')
+      }
       return reply(200)
     } catch (error) {
       console.error('Consultation email failed:', error.code || 'SMTP error')
