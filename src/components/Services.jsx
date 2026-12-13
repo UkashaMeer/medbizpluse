@@ -1,68 +1,82 @@
-import { ArrowIcon } from './Icons.jsx'
+import { ArrowUpRight, CalendarDays, Check, CodeXml, Cross, Globe2, Inbox, MapPin, Megaphone, MessageSquareText, Search, Send, Workflow, MousePointer2, Clock3, Route } from 'lucide-react'
 
-const SERVICES = [
-  {
-    title: 'AI automation',
-    copy: 'Smart workflows, voice and chat, and patient follow-up that does not wait on a spreadsheet.',
-    action: 'Explore automation',
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 32 32" className="h-7 w-7" fill="none">
-        <rect x="6" y="8" width="20" height="16" rx="3" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M12 20v2M20 20v2M12 14h.1M20 14h.1M13 17h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Healthcare marketing',
-    copy: 'Get more patients with ads and campaigns aimed at the zip codes and procedures you want.',
-    action: 'Explore marketing',
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 32 32" className="h-7 w-7" fill="none">
-        <path d="M8 20 V12l12-4v16L8 20z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        <path d="M8 14H6v6h2M20 13c2 1 2 5 0 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    title: 'SEO and growth',
-    copy: 'Rank for the treatments people search, then turn that attention into the next visit.',
-    action: 'Explore SEO',
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 32 32" className="h-7 w-7" fill="none">
-        <circle cx="14" cy="14" r="6" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M18.5 18.5 24 24M10 14h8M14 10v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    ),
-  },
+function Website() {
+  return <div className="site-demo">
+    <div><Cross/>Westlake Medical <span>Care</span><span>Our team</span></div>
+    <section>
+      <strong>Family care,<br/>close to home.</strong>
+      <span>Book a visit <ArrowUpRight/></span>
+      <MousePointer2 className="cursor"/>
+      <div className="web-book"><CalendarDays/>Thursday, May 14 <b>10 AM</b><Check/></div>
+    </section>
+  </div>
+}
+
+function Automation() {
+  return <div className="flow-demo">
+      <i className="practice-photo dental-scene"/>
+    <span className="flow-track"/>
+    <div><CalendarDays/>Visit scheduled<time>9:00 AM</time></div>
+    <div><Send/>Text reminder sent<Check/></div>
+    <div><MessageSquareText/>Patient confirmed<Check/></div>
+  </div>
+}
+
+function Software() {
+  return <div className="queue-demo">
+    <strong><Inbox/>Referral inbox<small>Today</small></strong>
+    <aside><Clock3/>Ready to schedule</aside>
+    {['Review referral', 'Verify coverage', 'Schedule visit'].map(label =>
+      <div key={label}><span><Check/></span>{label}</div>)}
+  </div>
+}
+
+function LocalSearch() {
+  return <div className="search-demo">
+    <div><Search/><span>Dentist near me</span></div>
+    <div><img src="/images/dental.jpg" alt="" loading="lazy"/>
+      <span>Oak Park Dental<small>Open today · 0.6 mi</small></span><MapPin/></div>
+    <aside><Route/>Directions <b>4 min</b></aside>
+  </div>
+}
+
+function Marketing() {
+  return <div className="ads-demo">
+    <aside>Friday · 12 requests</aside>
+    <strong>Appointment requests</strong><small>Last 7 days</small>
+    <div>{[32,51,40,61,72,60,92].map((value, i) => <span key={i}>
+      <i style={{ height: value + '%', animationDelay: i * .16 + 's' }}/>{'MTWTFSS'[i]}
+    </span>)}</div>
+  </div>
+}
+
+export const services = [
+  { title: 'Website development', id: 'websites', Icon: Globe2, Art: Website, summary: 'Service pages and booking',
+    copy: 'Show patients who they’ll see, what to bring and how to request a visit from their phone.' },
+  { title: 'AI automation', id: 'automation', Icon: Workflow, Art: Automation, summary: 'Reminders and follow-up',
+    copy: 'Follow up on missed calls, send reminders and route questions that need a person to the right team member.' },
+  { title: 'Custom software', id: 'software', Icon: CodeXml, Art: Software, summary: 'Staff portals and integrations',
+    copy: 'Track intake forms and referrals in a shared queue your staff can use across locations.' },
+  { title: 'Local SEO', id: 'seo', Icon: Search, Art: LocalSearch, summary: 'Maps and local search',
+    copy: 'Help nearby patients find the right office with accurate listings, hours and location pages.' },
+  { title: 'Marketing & paid ads', id: 'marketing', Icon: Megaphone, Art: Marketing, summary: 'Search and social campaigns',
+    copy: 'Connect ad spend to calls and appointment requests so you know which campaigns to keep.' },
 ]
 
-export default function Services({ onDemo }) {
-  return (
-    <section id="services" data-motion="section" className="bg-sky py-16 lg:py-24" aria-labelledby="services-title">
-      <div className="shell">
-        <div className="mx-auto mb-10 max-w-3xl text-center">
-          <p className="mb-3 text-base text-tide">Our services</p>
-          <h2 id="services-title" className="section-title mx-auto">Comprehensive healthcare growth solutions</h2>
-          <p className="mx-auto mt-4 max-w-[54ch] text-ink-soft">
-            From automation to marketing, we help you grow your practice with solutions tailored for the US market.
-          </p>
+export default function Services({ onContact }) {
+  return <section className="band wrap" id="services" aria-labelledby="services-title">
+    <div className="section-heading" data-reveal>
+      <h2 id="services-title">Practice <em>services</em></h2>
+      <p>Start with a single task or connect the steps between a patient’s first search and their next visit.</p>
+    </div>
+    <div className="service-grid">
+      {services.map(({ title, id, Art, copy }) => <article key={id} id={id} data-reveal>
+        <div className="service-art" aria-hidden="true"><Art/></div>
+        <div className="service-body">
+          <h3>{title}</h3><p>{copy}</p>
+          <button onClick={() => onContact(title)} aria-label={`Discuss ${title}`}><ArrowUpRight/></button>
         </div>
-        <div className="service-grid">
-          {SERVICES.map((service) => (
-            <article key={service.title} className="panel flex flex-col items-start gap-4 p-8">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-tide-soft text-tide">
-                {service.icon}
-              </span>
-              <h3 className="text-xl">{service.title}</h3>
-              <p className="text-ink-soft">{service.copy}</p>
-              <button className="mt-auto inline-flex items-center gap-2 font-medium text-blue" type="button" onClick={onDemo}>
-                {service.action}
-                <ArrowIcon />
-              </button>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
+      </article>)}
+    </div>
+  </section>
 }

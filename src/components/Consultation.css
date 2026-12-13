@@ -1,0 +1,84 @@
+.booking {
+  width: min(94vw, 560px);
+  max-width: none;
+  max-height: 94dvh;
+  border: none;
+  border-radius: 26px;
+  padding: 0;
+  color: var(--ink);
+  overscroll-behavior: contain;
+  background: linear-gradient(155deg, #e9faf5, white 31%);
+  box-shadow: 0 24px 100px #0d302b36;
+}
+.booking[open] { animation: rise .3s }
+.booking::backdrop { background: #0d302b73; backdrop-filter: blur(8px) }
+.consultation { padding: 32px; font-size: 14px }
+.booking .close { position: absolute; top: 15px; right: 14px; width: 40px; height: 40px }
+.booking .close svg { width: 21px }
+.booking .close:hover, .week-header button:enabled:hover { background: var(--wash) }
+.booking h2 { font-size: clamp(28px,5vw,36px); margin: 12px 0 8px; outline: none }
+.booking p { font-size: 15px; line-height: 1.4 }
+.booking button:disabled { cursor: default; opacity: .48; transform: none; box-shadow: none }
+.booking-meta, .time-heading span, .booking-summary, .booking-actions, .booking [role=alert] a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.booking-meta { font-size: 13px; font-weight: 650; color: var(--green) }
+.booking-meta span { font-weight: 500; color: var(--copy) }
+.booking-meta svg, .time-heading svg, .booking [role=alert] svg { width: 16px; height: 16px }
+.week-header, .time-heading { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 12px }
+.week-header { font-size: 16px; letter-spacing: -.025em }
+.week-header button { border: 1px solid var(--line); width: 36px; height: 36px; display: grid; place-items: center }
+.week-header svg { width: 18px }
+.date-grid, .time-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px }
+.date-grid button, .time-grid button {
+  border: 1px solid #cfdfdb;
+  border-radius: 12px;
+  min-height: 40px;
+  padding: 9px 0;
+  font-size: 14px;
+  font-weight: 550;
+  transition: background .15s, color .15s;
+}
+.date-grid strong { display: block; font-size: 21px; margin-top: 1px }
+.booking button[aria-pressed=false]:enabled:hover { background: var(--wash); border-color: var(--green) }
+.booking button[aria-pressed=true] { background: var(--green); border-color: var(--green); color: white }
+.time-grid { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.time-heading span { font-size: 13px; color: var(--copy); gap: 5px }
+.booking-actions { justify-content: space-between; margin-top: 24px }
+.booking .btn { min-height: 48px }
+.booking-actions .btn:only-child, .booking-summary + .btn { width: 100% }
+.booking-summary { background: var(--wash); padding: 14px; margin: 22px 0; font-size: 14px; font-weight: 550; border-radius: 14px }
+.booking-summary svg { color: var(--green); width: 20px }
+.booking-summary button { margin-left: auto; color: var(--green); font-weight: 650 }
+.booking fieldset { margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.booking label { display: block; font-weight: 600 }
+.booking label span { font-weight: 400; color: var(--copy) }
+.booking label:last-child { grid-column: 1/-1 }
+.booking input, .booking select {
+  width: 100%; display: block; padding: 11px 12px; font: inherit; font-size: 16px; font-weight: 400;
+  border-radius: 10px; color: var(--ink); background: white; border: 1px solid #abc6be; margin-top: 7px;
+}
+.booking form p { font-size: 13px; margin-top: 14px }
+.booking [role=alert] { margin-top: 16px; background: #fff3ef; color: #913920; border-radius: 12px; padding: 12px }
+.booking [role=alert] a { font-weight: 650; margin-top: 6px; width: fit-content }
+.spinner { animation: spin 1s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (max-width: 490px) {
+  .consultation { padding: 24px 18px }
+  .booking .close { right: 6px; top: 11px }
+  .booking h2 { margin-top: 16px }
+  .date-grid, .time-grid { gap: 6px }
+  .date-grid button, .time-grid button { font-size: 12px }
+  .booking fieldset { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .booking-summary { padding: 12px 9px; margin: 16px 0; font-size: 13px }
+  .booking-actions .btn { font-size: 14px; padding: 0 16px }
+  .booking .text-link { font-size: 14px; gap: 6px }
+}
+@media (max-width: 365px) {
+  .time-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .booking-summary svg, .booking .text-link svg, .booking-actions .btn svg:not(.spinner) { display: none }
+  .booking-summary { font-size: 12px }
+  .time-heading span { font-size: 12px }
+}

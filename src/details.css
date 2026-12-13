@@ -1,0 +1,148 @@
+/* Each scene occupies a quadrant of a shared editorial photo sheet. */
+.practice-photo {
+  position: absolute; inset: 0; overflow: hidden; container-type: size;
+}
+.practice-photo::before {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: max(101cqw,151.5cqh); aspect-ratio: 3/2;
+  background: url('/images/practice-team.png') 0 0 / 200% 200%;
+}
+.reports::before { background-position: right top }
+.training::before { background-position: left bottom }
+.review::before { background-position: right bottom }
+.phase-image div { transition: opacity .65s ease }
+.phase-image span { z-index: 1; font-size: 14px; box-shadow: var(--shadow) }
+.phase-image .active i { animation: settle .9s ease-out }
+@keyframes settle { from { transform: scale(1.045) } }
+
+/* Service demonstrations */
+.site-demo section { position: relative }
+.site-demo .cursor {
+  position: absolute; left: 82px; top: 68%; width: 22px; height: 22px;
+  fill: var(--deep); color: white; animation: point 7s infinite;
+}
+@keyframes point {
+  0%,85%,100% { transform: translate(82px,36px); opacity: 0 }
+  15% { opacity: 1 }
+  29%,38% { transform: none; opacity: 1 }
+  33% { transform: scale(.7) }
+  45%,76% { opacity: 0 }
+}
+.web-book, .service-art aside {
+  position: absolute; display: flex; align-items: center; gap: 7px; font-size: 12px;
+  background: white; color: var(--deep); box-shadow: 0 8px 22px #0a433c29;
+  padding: 11px 13px; border-radius: 10px; z-index: 1; animation: receipt 7s infinite;
+}
+.web-book { left: 5%; width: 90%; bottom: 24px; font-size: clamp(10px,1vw,13px) }
+.web-book b, .search-demo b { margin-left: auto; color: var(--green) }
+@keyframes receipt {
+  0%,36%,100% { opacity: 0; transform: translateY(16px) scale(.94) }
+  48%,82% { opacity: 1; transform: none }
+  93% { opacity: 0; transform: translateY(-6px) }
+}
+#automation .service-art { position: relative; isolation: isolate }
+.flow-demo { position: static; width: min(61%,316px); justify-self: end; margin-right: 6% }
+.flow-demo .practice-photo { z-index: -2; right: 18% }
+.flow-demo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,transparent 15%,#07483f55 41%,var(--deep) 82%); z-index: -1 }
+.flow-track { position: absolute; left: 66%; height: 60%; top: 20%; width: 2px; background: #ffffff52; overflow: hidden }
+.flow-track::before { content: ''; display: block; height: 30%; background: var(--mint); animation: connect 7s infinite }
+@keyframes connect { from {transform: translateY(-100%)} 42%,100% {transform: translateY(340%)} }
+.flow-demo div { padding: 14px; font-size: 13px }
+.queue-demo, .search-demo, .ads-demo { position: relative }
+.queue-demo strong small { margin-left: auto }
+.queue-demo aside, .search-demo aside { bottom: -18px; right: 7%; animation-duration: 6s }
+.queue-demo aside { animation-duration: 5s; background: var(--deep); color: white }
+.queue-demo aside svg { color: var(--mint) }
+.search-demo aside { animation-delay: .85s; width: 72% }
+.ads-demo aside { top: 39%; right: 12%; background: var(--deep); color: white; animation-duration: 5s }
+.ads-demo aside::after { content: ''; position: absolute; bottom: -4px; right: 14px; background: inherit; width: 10px; height: 10px; transform: rotate(45deg) }
+@media (max-width: 1150px) {
+  .flow-demo { width: 66%; margin-right: 4% }
+  .flow-demo div { padding: 12px 9px; gap: 6px; font-size: 12px }
+  .flow-demo time { display: none }
+}
+@media (max-width: 420px) {
+  .flow-demo { width: 72% }
+  .flow-demo div { font-size: 11px }
+  .web-book { padding-inline: 7px; gap: 4px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-demo .cursor, .web-book, .ads-demo aside { display: none }
+}
+
+/* Retain all cards in the same grid cell to avoid layout shifts during transitions. */
+.story-stage { display: grid; flex: 1; max-width: 900px; min-width: 0; background: white; border-radius: 24px; overflow: hidden }
+.story-stage figure { grid-area: 1/1; transition: opacity .45s ease; min-width: 0 }
+.story-line button { display: grid; overflow: hidden }
+.story-line button img { grid-area: 1/1; min-height: 0; transition: opacity .45s ease }
+.story-line [aria-hidden=true] { opacity: 0; pointer-events: none }
+.story-line [aria-hidden=false] { opacity: 1; z-index: 1 }
+
+/* Questions */
+.faq-intro { position: sticky; top: 130px }
+.faq-intro p { margin: 22px 0 15px; max-width: 32ch }
+.answers { display: grid; gap: 11px }
+.answer { border: 1px solid var(--line); border-radius: 16px; transition: background .3s,border-color .3s }
+.answer:has([aria-expanded=true]) { background: var(--wash); border-color: #b8e4d7 }
+.answer button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 19px 22px; text-align: left; font-size: clamp(16px,1.3vw,19px); letter-spacing: -.02em; line-height: 1.35;
+}
+.answer svg { width: 32px; height: 32px; color: var(--green); background: var(--wash); padding: 6px; border-radius: 10px; transition: transform .3s }
+.answer [aria-expanded=true] svg { transform: rotate(45deg); color: white; background: var(--green) }
+.answer > div { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s ease,opacity .3s }
+.answer > div[aria-hidden=true] { grid-template-rows: 0fr; opacity: 0 }
+.answer > div > div { overflow: hidden }
+.answer p { padding: 0 52px 24px 22px; font-size: 16px }
+@media (max-width: 760px) {
+  .faq-intro { position: static }
+  .answer button { padding: 14px }
+  .answer p { padding: 0 16px 18px; font-size: 15px }
+}
+
+/* Closing courtyard and aligned signature */
+#contact { padding-top: clamp(24px,4vw,72px); background: #043731 }
+.closing {
+  align-items: center; justify-content: center; text-align: center;
+  padding: clamp(55px,6vw,90px) 20px; border-radius: 24px;
+  background: linear-gradient(115deg,#043731bd,#043731ea 50%,#043731ad), url(/images/courtyard.jpg) center / cover;
+}
+.closing h2 { max-width: none }
+.closing em { display: block; margin-top: 8px }
+.closing p { text-wrap: balance }
+.closing .btn { margin-top: 26px }
+.legal { padding-top: 0 }
+.wordmark { display: block; width: 100%; height: auto; overflow: visible; fill: #79d7bd45; font-size: 201px; font-weight: 590; letter-spacing: -.062em }
+
+/* Denzif call to action and dental photography */
+.dental-scene::before { background-image: url('/images/dental.jpg'); background-size: cover; background-position: center 42%; width: 100%; height: 100%; aspect-ratio: auto; inset: 0; transform: none }
+.flow-demo .dental-scene { right: 0; width: 100%; filter: saturate(.78); opacity: .47 }
+.flow-demo .dental-scene::before { background-size: cover }
+.flow-demo::after { inset: 0; background: linear-gradient(90deg,#07483f33,var(--deep) 70%) }
+.flow-track { left: 62%; height: 63%; top: 18% }
+.flow-demo div { z-index: 1; box-shadow: 0 7px 22px #032a2440 }
+
+/* More distinct pricing plans, still in the practice palette */
+.offers article { position: relative; transition: transform .28s,box-shadow .28s,border-color .28s }
+.offers article:hover { transform: translateY(-5px); box-shadow: 0 20px 46px #07483f18 }
+.offers article:nth-child(2)::before {
+  content: 'MOST POPULAR'; position: absolute; z-index: 2; top: 18px; right: 20px;
+  padding: 7px 10px; border-radius: 9px; color: var(--deep); background: var(--mint);
+  font-size: 10px; font-weight: 750; letter-spacing: .075em;
+}
+.plan-top { min-height: 355px }
+.offers article:nth-child(2) .inclusions li { color: #345852 }
+.offers article:nth-child(2) .inclusions svg { color: #008d70 }
+.plan-top .price strong { font-variant-numeric: tabular-nums; transition: transform .25s }
+.billing button:active { transform: scale(.97) }
+.inclusions ul { gap: 17px }
+.pricing-note { padding: 18px 20px; background: var(--wash); border-radius: 12px }
+
+@media (max-width: 920px) {
+  .plan-top { min-height: 0 }
+}
+@media (max-width: 680px) {
+  .offers article:nth-child(2)::before { top: 16px; right: 16px }
+  .plan-top { padding-top: 55px }
+  .pricing-note { padding: 16px }
+}

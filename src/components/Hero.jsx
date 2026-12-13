@@ -1,48 +1,57 @@
-import SpecularButton, { Mark, lightGlass, pillGlass } from './SpecularButton.jsx'
+import { ArrowDown, ArrowUpRight, CalendarDays, Check, CheckCheck, ChevronLeft, ChevronRight, MessageSquareText, PhoneIncoming } from 'lucide-react'
 
-const POINTS = [
-  { label: 'Denzif for the practice', icon: '/icons/point-denzif.png' },
-  { label: 'Follow-up that runs itself', icon: '/icons/point-followup.png' },
-  { label: 'Growth for US clinics', icon: '/icons/point-growth.png' },
-]
+function Schedule() {
+  return <div className="schedule">
+    <div className="schedule-top">
+      <CalendarDays/><strong>Thursday, May 14</strong>
+      <ChevronLeft/><ChevronRight/>
+    </div>
+    <div className="week">
+      {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, i) =>
+        <span key={day}>{day}<b>{i + 11}</b></span>)}
+    </div>
+    <div className="slot"><time>9:30</time><div>Follow-up visit</div></div>
+    <div className="slot new-slot">
+      <time>10:00</time><small>Available</small><div><span>New patient visit</span><Check/></div>
+    </div>
+    <div className="slot"><time>10:30</time><div>Annual exam</div></div>
+  </div>
+}
 
-export default function Hero({ onDemo }) {
-  return (
-    <section className="hero-wash hero-surface" aria-labelledby="hero-title">
-      <div className="hero-stage">
-        <div className="hero-copy">
-          <SpecularButton data-motion="hero-item" as="p" {...pillGlass}>
-            <Mark src="/icons/subtitle-pulse.png" />
-            Healthcare technology. Growth partner.
-          </SpecularButton>
-          <h1 id="hero-title" data-motion="hero-item">
-            Smarter healthcare
+export function Waveform() {
+  return <span className="waveform">
+    {Array.from({ length: 42 }, (_, i) =>
+      <i key={i} style={{ height: (18 + 78 * Math.abs(Math.sin(i * .68) * Math.cos(i * .17))) + '%',
+        animationDelay: (-i * .09) + 's' }} />)}
+  </span>
+}
 
-            for a <br /> <span className="mark">Healthier</span> tomorrow
-          </h1>
-          <p data-motion="hero-item" className="hero-lead">
-            Denzif, automation, and marketing for clinics across the United States.
-          </p>
-          <div data-motion="hero-item" className="hero-actions">
-            <SpecularButton {...lightGlass} onClick={onDemo}>
-              <Mark src="/icons/icon-demo.png" />
-              Book a demo
-            </SpecularButton>
-            <SpecularButton {...lightGlass} href="#services">
-              <Mark src="/icons/icon-explore.png" />
-              Explore our solutions
-            </SpecularButton>
-          </div>
-        </div>
+function ActivityPreview() {
+  return <div className="hero-stage" aria-hidden="true">
+    <div className="call-preview">
+      <div className="preview-label"><PhoneIncoming/>New patient call<small>8:42</small></div>
+      <Waveform/>
+    </div>
+    <Schedule/>
+    <div className="message-preview">
+      <div className="preview-label"><MessageSquareText/>Confirmation<small>8:49</small></div>
+      <div className="preview-status">Waiting for booking</div>
+      <div className="preview-bubble">See you Thursday at 10 AM! <CheckCheck/></div>
+    </div>
+  </div>
+}
+
+export default function Hero({ consult }) {
+  return <section className="hero" aria-labelledby="headline">
+    <div className="scenery"><img src="/images/courtyard.jpg" alt="" fetchPriority="high"/></div>
+    <div className="hero-copy">
+      <h1 id="headline">More time for <em>patients.</em><br/>Less work at the desk.</h1>
+      <p>We build software, automate patient follow-up and run marketing campaigns for US medical and dental practices.</p>
+      <div className="actions">
+        <button className="btn primary" onClick={consult}>Book a consultation <ArrowUpRight/></button>
+        <a className="btn secondary" href="#services">Explore services <ArrowDown/></a>
       </div>
-      <ul data-motion="hero-item" className="hero-points">
-        {POINTS.map((point) => (
-          <li key={point.label}>
-            <Mark src={point.icon} point />
-            {point.label}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
+    </div>
+    <ActivityPreview/>
+  </section>
 }

@@ -1,52 +1,82 @@
-import { useState } from 'react'
-import SpecularButton, { Mark, lightGlass } from './SpecularButton.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 
-const LINKS = [
-  ['Products', '#products'],
-  ['Services', '#services'],
-  ['Solutions', '#solutions'],
-  ['About', '#about'],
-  ['Resources', '#resources'],
-]
+export function Logo() {
+  return <a href="#top" className="logo" aria-label="MedBiz Pluse home">
+    <img width="480" height="160" src="/logo-480.png" alt="MedBiz Pluse" />
+  </a>
+}
 
-export default function Header({ onDemo }) {
-  const [open, setOpen] = useState(false)
-  const close = () => setOpen(false)
+export default function Header({ consult, services }) {
+  const [mobile, setMobile] = useState(false)
+  const [dropdown, setDropdown] = useState(false)
+  const header = useRef(null)
+  const toggle = useRef(null)
+  const serviceToggle = useRef(null)
+  function close() {
+    setDropdown(false)
+    setMobile(false)
+  }
+  useEffect(() => {
+    function dismiss(e) {
+      if (!e.composedPath().includes(header.current) || e.target.closest('a')) close()
+    }
+    function escape(e) {
+      if (e.key !== 'Escape') return
+      if (dropdown) {
+        setDropdown(false)
+        serviceToggle.current.focus()
+      } else if (mobile) {
+        close()
+        toggle.current.focus()
+      }
+    }
+    document.addEventListener('click', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('click', dismiss)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [dropdown, mobile])
 
-  return (
-    <header id="top" data-motion="header" className="site-header hero-surface">
-      <div className="header-pill hero-surface">
-        <a className="brand" href="#top" aria-label="MedBiz Pluse home">
-          <img src="/logo.png" alt="MedBiz Pluse" width="420" height="140" />
-        </a>
-        <nav className="nav-desk" aria-label="Primary">
-          {LINKS.map(([label, href]) => (
-            <a key={label} href={href}>{label}</a>
-          ))}
-        </nav>
-        <SpecularButton {...lightGlass} size="sm" className="header-demo" onClick={onDemo}>
-          <Mark src="/icons/icon-demo.png" />
-          Book a demo
-        </SpecularButton>
-        <button
-          className="btn btn-quiet menu-btn"
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? 'Close' : 'Menu'}
-        </button>
-      </div>
-      <nav id="mobile-nav" className={`nav-mobile hero-surface ${open ? 'is-open' : ''}`} aria-label="Mobile">
-        {LINKS.map(([label, href]) => (
-          <a key={label} href={href} onClick={close}>{label}</a>
-        ))}
-        <SpecularButton {...lightGlass} size="sm" onClick={() => { close(); onDemo() }}>
-          <Mark src="/icons/icon-demo.png" />
-          Book a demo
-        </SpecularButton>
+  return <header className="header" ref={header} data-open={mobile}
+    onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) close() }}>
+    <div className="nav-shell">
+      <Logo />
+      <button ref={toggle} className="menu" aria-controls="navigation" aria-expanded={mobile}
+        onClick={() => { setMobile(!mobile); setDropdown(false) }} aria-label={mobile ? 'Close menu' : 'Open menu'}>
+        {mobile ? <X/> : <Menu/>}
+      </button>
+      <nav id="navigation" className="nav" aria-label="Main">
+        <a href="#solutions">Front desk</a>
+        <div className="nav-services">
+          <button ref={serviceToggle} aria-expanded={dropdown} aria-controls="service-list"
+            onClick={() => setDropdown(!dropdown)}>Services <ChevronDown size={15}/></button>
+          <div hidden={!dropdown} id="service-list">
+            <div className="menu-intro">
+              <strong>Practice services</strong>
+              <p>Help patients find your office and make the next step easier for your staff.</p>
+              <a href="#services">All services <ArrowUpRight/></a>
+            </div>
+            <div className="menu-links">
+              {services.map(({ title, Icon, id, summary }) =>
+                <a key={id} href={`#${id}`}><Icon/><span>{title}<small>{summary}</small></span></a>)}
+              <a href="#pricing"><ArrowUpRight/><span>Compare plans<small>Pricing and what’s included</small></span></a>
+            </div>
+            <a className="menu-feature" href="#solutions">
+              <img src="/images/dental.jpg" alt="Dental clinic treatment room"/>
+              <span>From missed call to booked visit <ArrowUpRight/></span>
+            </a>
+          </div>
+        </div>
+        <a href="#about">Our process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQs</a>
+        <a className="nav-denzif" href="https://denzif.com" target="_blank" rel="noreferrer">Visit Denzif <ArrowUpRight/></a>
       </nav>
-    </header>
-  )
+      <button className="btn primary" aria-label="Book a consultation" onClick={() => { close(); consult() }}>
+        <span>Book a consult<span className="long-label">ation</span></span><ArrowUpRight size={17}/>
+      </button>
+    </div>
+  </header>
 }

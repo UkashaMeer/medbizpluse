@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FacebookIcon, InstagramIcon, LinkedIcon, XIcon } from './Icons.jsx'
 import SpecularButton, { darkGlass } from './SpecularButton.jsx'
+import { field, shell } from '../tw.js'
 
 const SOCIAL = [
   ['Facebook', FacebookIcon],
@@ -29,7 +30,7 @@ export default function Footer({ onDemo }) {
 
   return (
     <footer className="bg-navy py-16 text-foam">
-      <div className="shell footer-grid">
+      <div className={`${shell} grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,1.15fr)]`}>
         <div>
           <a href="#top" aria-label="MedBiz Pluse home">
             <img className="h-12 w-auto" src="/logo-light.png" alt="MedBiz Pluse" width="420" height="140" />
@@ -50,7 +51,7 @@ export default function Footer({ onDemo }) {
                 key={label}
                 href="#contact"
                 aria-label={`${label}, profile is not published on this page`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] border border-foam-soft text-foam"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-clinic border border-foam-soft text-foam"
               >
                 <Icon />
               </a>
@@ -77,7 +78,11 @@ export default function Footer({ onDemo }) {
           <h3 className="text-sm font-medium text-foam-soft">Company</h3>
           <ul className="mt-3 flex flex-col gap-2 text-sm">
             <li><a href="#about">About</a></li>
-            <li><button className="linkish" type="button" onClick={onDemo}>Book a demo</button></li>
+            <li>
+              <button className="m-0 cursor-pointer border-0 bg-transparent p-0 text-left text-inherit" type="button" onClick={onDemo}>
+                Book a demo
+              </button>
+            </li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
@@ -86,13 +91,13 @@ export default function Footer({ onDemo }) {
           <p className="mt-3 text-sm text-foam-soft">Notes from the studio. Nothing sends until this field is connected.</p>
           <label className="mt-3 block text-sm" htmlFor="news-email">
             Email
-            <input id="news-email" className="field mt-2" name="email" type="email" autoComplete="email" required />
+            <input id="news-email" className={`${field} mt-2`} name="email" type="email" autoComplete="email" required />
           </label>
           <SpecularButton {...darkGlass} className="mt-3" type="submit" size="sm">Send</SpecularButton>
           <p className="mt-2 min-h-6 text-sm text-foam-soft" id="news-help" aria-live="polite">{help}</p>
         </form>
       </div>
-      <div className="shell mt-12 flex flex-wrap justify-between gap-3 border-t border-navy-2 pt-6 text-sm text-foam-soft">
+      <div className={`${shell} mt-12 flex flex-wrap justify-between gap-3 border-t border-navy-2 pt-6 text-sm text-foam-soft`}>
         <p>© 2026 MedBiz Pluse. Sugar Land, Texas.</p>
         <p>Privacy and terms are published with the practice agreement.</p>
         <p>Clinic photographs on this page are generated stand-ins.</p>

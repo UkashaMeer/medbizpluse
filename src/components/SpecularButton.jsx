@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import './SpecularButton.css'
 
 const PAD = 24
 const TAU = Math.PI * 2
@@ -168,13 +167,46 @@ export const lightGlass = {
   tint: '#ffffff',
   tintOpacity: 0.62,
   blur: 8,
-  textColor: '#002460',
-  lineColor: '#0090F0',
-  baseColor: '#8eb4d0',
+  textColor: '#00b589',
+  lineColor: '#00b589',
+  baseColor: '#8fd9c4',
   intensity: 1,
   idleIntensity: 0.42,
   followMouse: true,
   proximity: 250,
+}
+
+const ctaHover = {
+  followMouse: true,
+  autoAnimate: false,
+  idleIntensity: 0.04,
+  intensity: 1.25,
+  glow: 1.2,
+  thickness: 1.35,
+  proximity: 300,
+}
+
+/** Header / hero CTAs — white fill, navy label, moving rim lights up on hover. */
+export const ctaGlass = {
+  ...lightGlass,
+  ...ctaHover,
+  radius: 12,
+  tintOpacity: 0.92,
+  blur: 10,
+  textColor: '#00b589',
+  lineColor: '#00b589',
+  baseColor: '#8fd9c4',
+}
+
+/** Book a demo — solid / gradient fill; no animated rim. */
+export const ctaGlassDemo = {
+  ...ctaGlass,
+  rim: false,
+  tintOpacity: 0,
+  blur: 0,
+  textColor: '#f7fbff',
+  lineColor: '#e6fff8',
+  baseColor: '#00b589',
 }
 
 export const darkGlass = {
@@ -183,20 +215,46 @@ export const darkGlass = {
   blur: 10,
   textColor: '#f7fbff',
   lineColor: '#ffffff',
-  baseColor: '#7d9eb8',
+  baseColor: '#00b589',
 }
 
 export const pillGlass = {
   ...lightGlass,
   size: 'sm',
-  tintOpacity: 0.5,
-  blur: 10,
-  textColor: '#0C9084',
-  idleIntensity: 0.55,
+  tintOpacity: 0,
+  blur: 0,
+  textColor: '#111',
+  idleIntensity: 1,
+  autoAnimate: true,
+  followMouse: false,
+  speed: 0.55,
 }
 
-export function Mark({ src, point = false }) {
-  return <img className={point ? 'mark-icon point-icon' : 'mark-icon'} src={src} alt="" width="22" height="22" />
+const SIZE = {
+  sm: 'px-5 py-2.5 text-sm',
+  md: 'px-7 py-3.5 text-base',
+  lg: 'px-[38px] py-[18px] text-lg',
+}
+
+export function Mark({ src, point = false, className = '', current = false }) {
+  const sizeClass = className || (point ? 'size-[1.35rem]' : 'size-[1.15rem]')
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none inline-block shrink-0 ${current ? 'bg-current' : 'bg-primary'} ${sizeClass}`}
+      style={{
+        maskImage: `url("${src}")`,
+        WebkitMaskImage: `url("${src}")`,
+        maskMode: 'alpha',
+        maskSize: 'contain',
+        WebkitMaskSize: 'contain',
+        maskRepeat: 'no-repeat',
+        WebkitMaskRepeat: 'no-repeat',
+        maskPosition: 'center',
+        WebkitMaskPosition: 'center',
+      }}
+    />
+  )
 }
 
 export default function SpecularButton({
@@ -219,6 +277,7 @@ export default function SpecularButton({
   followMouse = true,
   proximity = 250,
   autoAnimate = false,
+  rim = true,
   disabled = false,
   onClick,
   className = '',
@@ -231,6 +290,7 @@ export default function SpecularButton({
   const buttonRef = useRef(null)
   const canvasRef = useRef(null)
   const wakeRef = useRef(null)
+  const hoverRef = useRef(false)
   const settings = {
     radius: Math.max(0, radius),
     lineColor: String(lineColor),
@@ -251,6 +311,7 @@ export default function SpecularButton({
   settingsRef.current = settings
 
   useEffect(() => {
+    if (!rim) return undefined
     const button = buttonRef.current
     const canvas = canvasRef.current
     const gl = canvas?.getContext('webgl2', {
@@ -360,9 +421,14 @@ export default function SpecularButton({
       const s = settingsRef.current
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60
       last = now
-      const target = aim(s)
+      const hovered = hoverRef.current
       const spinning = s.autoAnimate && !reduce
-      const steering = !!target && target.near > 0
+      let target = null
+      if (s.followMouse && !s.disabled && (s.autoAnimate || hovered)) {
+        target = aim(s)
+      }
+      const near = s.autoAnimate ? 1 : hovered ? 1 : 0
+      const steering = s.autoAnimate ? Boolean(target && target.near > 0) : hovered
       if (!state.ready) {
         state.spot = restSpot(s)
         state.level = s.autoAnimate ? 1 : s.idleIntensity
@@ -371,11 +437,12 @@ export default function SpecularButton({
       let diff = 0
       if (spinning && !steering) state.spot = wrap(state.spot + (s.speed / TAU) * dt)
       else {
-        diff = (steering ? target.spot : restSpot(s)) - state.spot
+        const aimSpot = target?.spot ?? restSpot(s)
+        diff = (steering ? aimSpot : restSpot(s)) - state.spot
         diff -= Math.round(diff)
         state.spot = wrap(state.spot + diff * (1 - Math.exp(-dt * 8)))
       }
-      const level = s.autoAnimate ? 1 : s.idleIntensity + (1 - s.idleIntensity) * (target ? target.near : 0)
+      const level = s.autoAnimate ? 1 : s.idleIntensity + (1 - s.idleIntensity) * near
       state.level += (level - state.level) * (1 - Math.exp(-dt * 7))
       state.press *= Math.exp(-dt * 5)
       draw(s)
@@ -439,7 +506,18 @@ export default function SpecularButton({
     window.addEventListener('pointerup', onPointerEnd, { passive: true })
     window.addEventListener('pointercancel', onPointerEnd, { passive: true })
     document.documentElement.addEventListener('pointerleave', onPointerLeave)
+    const onButtonEnter = () => {
+      hoverRef.current = true
+      wake()
+    }
+    const onButtonLeave = () => {
+      hoverRef.current = false
+      wake()
+    }
+
     button.addEventListener('pointerdown', onPointerDown)
+    button.addEventListener('pointerenter', onButtonEnter)
+    button.addEventListener('pointerleave', onButtonLeave)
     measure()
     wakeRef.current = wake
 
@@ -453,14 +531,17 @@ export default function SpecularButton({
       window.removeEventListener('pointercancel', onPointerEnd)
       document.documentElement.removeEventListener('pointerleave', onPointerLeave)
       button.removeEventListener('pointerdown', onPointerDown)
+      button.removeEventListener('pointerenter', onButtonEnter)
+      button.removeEventListener('pointerleave', onButtonLeave)
       gl.deleteBuffer(buffer)
       gl.deleteVertexArray(vao)
       gl.deleteProgram(program)
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext()
     }
-  }, [])
+  }, [rim])
 
   useEffect(() => {
+    if (!rim) return
     wakeRef.current?.()
   })
 
@@ -475,7 +556,11 @@ export default function SpecularButton({
     <Tag
       ref={buttonRef}
       onClick={disabled ? undefined : onClick}
-      className={`specular-button specular-button--${size}${className ? ` ${className}` : ''}`}
+      className={[
+        'relative isolate m-0 inline-flex cursor-pointer items-center justify-center gap-[0.5em] border-0 font-[inherit] font-medium leading-none tracking-[0.01em] whitespace-nowrap no-underline shadow-none outline-none transition-transform duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] [-webkit-tap-highlight-color:transparent] rounded-[var(--sb-radius)] bg-[color-mix(in_srgb,var(--sb-tint)_calc(var(--sb-tint-opacity)_*_100%),transparent)] text-[var(--sb-text-color)] [backdrop-filter:blur(var(--sb-blur))] [-webkit-backdrop-filter:blur(var(--sb-blur))] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color-mix(in_srgb,var(--sb-text-color)_55%,transparent)] disabled:cursor-default disabled:opacity-50 disabled:active:scale-100 aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:active:scale-100',
+        SIZE[size] || SIZE.lg,
+        className,
+      ].filter(Boolean).join(' ')}
       style={{
         '--sb-radius': `${radius}px`,
         '--sb-tint': tint,
@@ -487,8 +572,10 @@ export default function SpecularButton({
       {...controlProps}
       {...rest}
     >
-      <canvas ref={canvasRef} className="specular-button__light" aria-hidden="true" />
-      <span className="specular-button__label">{children}</span>
+      {rim ? (
+        <canvas ref={canvasRef} className="pointer-events-none absolute -inset-6 z-[1] block h-[calc(100%+48px)] w-[calc(100%+48px)]" aria-hidden="true" />
+      ) : null}
+      <span className="relative z-[2] inline-flex items-center gap-[inherit]">{children}</span>
     </Tag>
   )
 }

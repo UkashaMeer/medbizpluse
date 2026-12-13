@@ -1,39 +1,91 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-export function usePageMotion(rootRef) {
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root) return undefined
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const header = root.querySelector('[data-motion="header"]')
-    const onScroll = () => {
-      if (!header) return
-      header.classList.toggle('is-compact', window.scrollY > 24)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    if (reduce) {
-      return () => window.removeEventListener('scroll', onScroll)
-    }
+gsap.registerPlugin(ScrollTrigger)
 
-    gsap.registerPlugin(ScrollTrigger)
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('[data-motion="section"]').forEach((el) => {
-        gsap.from(el, {
-          y: 16,
-          duration: 0.5,
-          ease: 'power2.out',
-          clearProps: 'transform',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+export function usePageMotion(rootRef) {
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    const header = root.querySelector('header')
+    const compact = () => header.classList.toggle('compact', window.scrollY > 32)
+    compact()
+    window.addEventListener('scroll', compact, { passive: true })
+
+    const motion = gsap.matchMedia()
+    motion.add({
+      animate: '(prefers-reduced-motion: no-preference)',
+      stack: '(min-height: 691px)',
+      wide: '(min-width: 761px)',
+    }, ({ conditions }) => {
+      if (!conditions.animate) return
+      const all = selector => Array.from(root.querySelectorAll(selector))
+      const cards = all('.desk-card')
+      const times = all('.desk-intro li')
+      const phases = all('.phase-list article')
+      const photos = all('.phase-image > div')
+
+      // Keep a single companion image or timestamp active, including on reverse scroll.
+      function follow(items, companions, start) {
+        const select = index => {
+          items.forEach((item, i) => {
+            item.classList.toggle('active', i === index)
+            companions[i].classList.toggle('active', i === index)
+          })
+        }
+        select(0)
+        items.forEach((trigger, index) => {
+          if (!index) return
+          ScrollTrigger.create({
+            trigger, start, end: 'max',
+            onEnter: () => select(index),
+            onLeaveBack: () => select(index - 1),
+          })
+        })
+      }
+      follow(cards, times, 'top 53%')
+      follow(phases, photos, 'top 48%')
+
+      if (conditions.stack) {
+        cards.slice(1).forEach((next, i) => {
+          gsap.to(cards[i], {
+            scale: .955, backgroundColor: '#bee2d9', ease: 'none',
+            scrollTrigger: { trigger: next, start: 'top 76%', end: 'top 24%', scrub: true },
+          })
+        })
+      }
+      if (conditions.wide) {
+        gsap.to('.scenery img', {
+          yPercent: 6, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5 },
+        })
+      }
+      all('.service-art, .desk-demo').forEach(trigger => {
+        ScrollTrigger.create({ trigger, start: 'top bottom', end: 'bottom top', toggleClass: 'playing' })
+      })
+      all('[data-reveal]').forEach(trigger => {
+        gsap.from(trigger, {
+          y: 22, opacity: .35, duration: .65, ease: 'power3.out', clearProps: 'opacity,transform',
+          scrollTrigger: { trigger, start: 'top 96%', once: true },
         })
       })
+      gsap.from('.wordmark', {
+        yPercent: 32, ease: 'none',
+        scrollTrigger: { trigger: '#contact', start: 'center bottom', end: 'bottom bottom', scrub: true },
+      })
+      return () => {
+        all('.active').forEach(item => item.classList.remove('active'))
+        all('.playing').forEach(item => item.classList.remove('playing'))
+      }
     }, root)
 
+    // FAQ disclosures and web fonts can move trigger locations after initial layout.
+    const observer = new ResizeObserver(() => ScrollTrigger.refresh())
+    observer.observe(root)
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      ctx.revert()
+      observer.disconnect()
+      window.removeEventListener('scroll', compact)
+      motion.revert()
     }
   }, [rootRef])
 }

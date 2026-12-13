@@ -5,17 +5,28 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node --env-file-if-exists=.env.local server.js",
+    "test": "node --test"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "gsap": "^3.13.0",
+    "lucide-react": "^1.91.0",
+    "nodemailer": "^10.6.7",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "sirv": "^3.0.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.17",
     "@vitejs/plugin-react": "^5.1.1",
+    "rollup": "npm:@rollup/wasm-node@^4.71.0",
     "tailwindcss": "^4.1.17",
     "vite": "^7.2.4"
+  },
+  "overrides": {
+    "rollup": "$rollup"
   }
 }

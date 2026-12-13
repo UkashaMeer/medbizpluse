@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import SpecularButton, { Mark, lightGlass } from './SpecularButton.jsx'
+import { field, panel } from '../tw.js'
 
 function useDialog(open, onClose) {
   const ref = useRef(null)
@@ -47,10 +48,10 @@ function Shell({ open, onClose, titleId, title, children }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="panel relative z-10 w-full max-w-lg p-6"
+        className={`${panel} relative z-10 w-full max-w-lg p-6`}
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 id={titleId} className="text-2xl">{title}</h2>
+          <h2 id={titleId} className="text-[2rem] leading-[1.15]">{title}</h2>
           <SpecularButton {...lightGlass} size="sm" onClick={onClose}>Close</SpecularButton>
         </div>
         {children}
@@ -87,19 +88,19 @@ export function DemoDialog({ open, onClose }) {
       <form className="mt-4 grid gap-3" data-endpoint="" onSubmit={onSubmit} noValidate>
         <label className="grid gap-1 text-sm text-ink-soft" htmlFor="demo-name">
           Name
-          <input id="demo-name" className="field" name="name" type="text" autoComplete="name" required />
+          <input id="demo-name" className={field} name="name" type="text" autoComplete="name" required />
         </label>
         <label className="grid gap-1 text-sm text-ink-soft" htmlFor="demo-email">
           Email
-          <input id="demo-email" className="field" name="email" type="email" autoComplete="email" required />
+          <input id="demo-email" className={field} name="email" type="email" autoComplete="email" required />
         </label>
         <label className="grid gap-1 text-sm text-ink-soft" htmlFor="demo-phone">
           Phone
-          <input id="demo-phone" className="field" name="phone" type="tel" autoComplete="tel" />
+          <input id="demo-phone" className={field} name="phone" type="tel" autoComplete="tel" />
         </label>
         <label className="grid gap-1 text-sm text-ink-soft" htmlFor="demo-practice">
           Practice type
-          <select id="demo-practice" className="field" name="practice" defaultValue="dental">
+          <select id="demo-practice" className={field} name="practice" defaultValue="dental">
             <option value="dental">Dental</option>
             <option value="medical">Medical</option>
             <option value="specialty">Specialty</option>
@@ -108,10 +109,10 @@ export function DemoDialog({ open, onClose }) {
         </label>
         <label className="grid gap-1 text-sm text-ink-soft" htmlFor="demo-message">
           What should we cover
-          <textarea id="demo-message" className="field" name="message" rows="4" />
+          <textarea id="demo-message" className={`${field} min-h-28 resize-y py-3`} name="message" rows="4" />
         </label>
         <SpecularButton {...lightGlass} type="submit">
-          <Mark src="/icons/icon-demo.png" />
+          <Mark src="/icons/calendar-check.svg" />
           Book a demo
         </SpecularButton>
         <p className="min-h-6 text-sm text-ink-soft" id="demo-help" aria-live="polite">{help}</p>
@@ -127,8 +128,8 @@ export function FilmDialog({ open, onClose, onDemo }) {
   const titleId = useId()
   return (
     <Shell open={open} onClose={onClose} titleId={titleId} title="The clinic film">
-      <figure className="photo mt-4 aspect-[16/9]">
-        <img src="/images/doctor.jpg" alt="Physician in a white coat, the still used in place of the film" width="900" height="600" />
+      <figure className="mt-4 aspect-[16/9] overflow-clip rounded-clinic">
+        <img className="h-full w-full object-cover" src="/images/doctor.jpg" alt="Physician in a white coat, the still used in place of the film" width="900" height="600" />
       </figure>
       <p className="mt-4 text-ink-soft">The walkthrough is booked with a demo. Nothing plays on this page yet.</p>
       <SpecularButton
@@ -139,7 +140,7 @@ export function FilmDialog({ open, onClose, onDemo }) {
           onDemo()
         }}
       >
-        <Mark src="/icons/icon-demo.png" />
+        <Mark src="/icons/calendar-check.svg" />
         Book a demo
       </SpecularButton>
     </Shell>
