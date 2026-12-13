@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "mode": "build",
+  "shape": "Clinic landing",
+  "theme": "custom",
+  "axes": "light/geometric-sans/cool",
+  "hero": "split",
+  "nav": "wordmark, five links, demo",
+  "footer": "mark, columns, note field",
+  "imagery": "generated",
+  "photos": ["doctor", "clinic", "dental", "scope", "skyline", "sarah", "james", "emily"],
+  "entry": "MedBiz Pluse landing",
+  "fingerprint": "clinic-landing-denzif",
+  "sections": ["Hero", "Denzif", "Services", "Why", "Banner", "Quotes", "Close", "Footer"],
+  "signature": "Denzif dashboard",
+  "waived": [],
+  "prompt": "MedBiz Pluse landing page in React, Tailwind, and GSAP, matching the supplied comp"
+}

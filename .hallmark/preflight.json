@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-13",
+  "findings": {
+    "fonts": "No live site fonts. The supplied landing page is a geometric sans. Plus Jakarta Sans is introduced for that page. Specimen faces from the prior run are not reused.",
+    "palette": "logo.png clusters in .hallmark/brand-spec.md: #002460 ink, #0090F0 blue, #0C9084 teal, mapped into OKLCH tokens",
+    "motion": "GSAP and ScrollTrigger, transform and opacity only, skipped when reduced motion is set",
+    "spacing": "4px Tailwind scale, one 72rem shell, one 2rem column gap",
+    "framework": "Vite, React, Tailwind CSS. homepage.html stays as the previous static page."
+  },
+  "preserve": ["logo.png", "Denzif name and denzif.com", "Sugar Land office, phone, email", "landing-page section order and supplied figures"],
+  "introduce": ["React app", "generated section photographs", "Denzif board built in the page", "demo dialog"]
+}

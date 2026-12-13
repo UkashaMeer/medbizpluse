@@ -1,0 +1,69 @@
+[
+ {
+  "date": "2026-12-13",
+  "mode": "build",
+  "shape": "Clinic landing",
+  "theme": "custom",
+  "axes": "light/geometric-sans/cool",
+  "hero": "split",
+  "nav": "wordmark, five links, demo",
+  "footer": "mark, columns, note field",
+  "imagery": "generated",
+  "photos": [
+   "doctor",
+   "clinic",
+   "dental",
+   "scope",
+   "skyline",
+   "sarah",
+   "james",
+   "emily"
+  ],
+  "entry": "MedBiz Pluse landing",
+  "fingerprint": "clinic-landing-denzif",
+  "sections": [
+   "Hero",
+   "Denzif",
+   "Services",
+   "Why",
+   "Banner",
+   "Quotes",
+   "Close",
+   "Footer"
+  ],
+  "signature": "Denzif dashboard",
+  "waived": [],
+  "prompt": "MedBiz Pluse landing page in React, Tailwind, and GSAP, matching the supplied comp"
+ },
+ {
+  "date": "2026-12-13",
+  "mode": "build",
+  "shape": "Workbench",
+  "theme": "specimen",
+  "axes": "light/high-contrast-serif/cool",
+  "hero": "Stage",
+  "nav": "three-part",
+  "footer": "index columns",
+  "imagery": "screenshots",
+  "photos": [
+   "stethoscope-and-laptop-computer-nci-vol-9713-300"
+  ],
+  "entry": "MedBiz Pluse homepage",
+  "fingerprint": "workbench-stage-hire",
+  "sections": [
+   "Hero",
+   "Denzif split",
+   "Services rows",
+   "Solutions statement",
+   "About split",
+   "Resources index",
+   "Demo form",
+   "Footer"
+  ],
+  "signature": "Denzif module rail",
+  "waived": [
+   "8"
+  ],
+  "prompt": "MedBiz Pluse homepage for US healthcare clinics, Denzif, book a demo"
+ }
+]

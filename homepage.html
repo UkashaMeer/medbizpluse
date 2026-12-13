@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="public/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MedBiz Pluse builds Denzif, automation, websites, and healthcare marketing for clinics in the United States." />
+    <title>MedBiz Pluse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+    <style>
+      /* Hallmark · shape: Workbench · genre: editorial · theme: Specimen · job: hire · hero: Stage · nav: three-part · footer: index columns · v2.0.0 */
+      :root {
+        color-scheme: light;
+        --text-xs: 0.8125rem;
+        --text-sm: 0.875rem;
+        --text-md: 1rem;
+        --text-lg: 1.25rem;
+        --text-xl: 1.5625rem;
+        --text-2xl: 1.953rem;
+        --text-3xl: 2.441rem;
+        --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+        --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+        --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+        --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+        --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+        --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+        --color-error: oklch(52% 0.19 27);
+        --color-success: oklch(50% 0.12 150);
+        --color-paper: oklch(96.5% 0.016 82);
+        --color-paper-2: oklch(93.5% 0.02 80);
+        --color-paper-3: oklch(89% 0.024 78);
+        --color-ink: oklch(22% 0.10 260);
+        --color-ink-2: oklch(32% 0.08 260);
+        --color-muted: oklch(48% 0.04 250);
+        --color-rule: oklch(80% 0.018 75);
+        --color-rule-2: oklch(66% 0.04 250);
+        --color-accent: oklch(46% 0.16 249);
+        --color-accent-ink: oklch(97% 0.012 82);
+        --color-focus: oklch(46% 0.16 249);
+        --color-guide: oklch(58.8% 0.102 184 / 0.5);
+        --font-display: "Bodoni Moda", ui-serif, Georgia, serif;
+        --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+        --font-outlier: "Geist Mono", ui-monospace, monospace;
+        --radius-card: 0;
+        --radius-pill: 0;
+        --shadow-card: none;
+        --tracking-display: -0.02em;
+        --space-3xs: 2px;
+        --space-2xs: 4px;
+        --space-xs: 8px;
+        --space-sm: 12px;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --space-xl: 40px;
+        --space-2xl: 64px;
+        --space-3xl: 96px;
+        --space-4xl: 144px;
+        --dur-micro: 120ms;
+        --dur-short: 220ms;
+        --dur-long: 420ms;
+        --container: 1440px;
+        --gutter: 64px;
+        --gap-columns: 32px;
+        --section-gap-s: 120px;
+        --section-gap: 144px;
+        --section-gap-l: 176px;
+        --z-base: 1;
+        --z-raised: 10;
+        --z-dropdown: 100;
+        --z-sticky: 200;
+        --z-sticky-nav: 300;
+        --z-modal: 400;
+        --z-toast: 500;
+        --z-tooltip: 600;
+        --rule-hair: 1px;
+        --display-weight: 400;
+        --display-optical: 96;
+        --radius-input: 0;
+      }
+      @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+      @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { overflow-x: clip; }
+      html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+      body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+      ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+      :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+      a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; text-decoration-color: var(--color-accent); text-underline-offset: 0.18em; }
+      a:hover { text-decoration-thickness: 2px; }
+      h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+      h1, h2 { font-variation-settings: "opsz" var(--display-optical); }
+      h3 { font-optical-sizing: auto; }
+      h1 { max-width: 20ch; font-size: var(--text-display); }
+      h2 { max-width: 30ch; font-size: var(--text-section); }
+      h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+      .lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+      p { margin: 0; text-wrap: pretty; }
+      p:not([class]) { max-width: 65ch; }
+      img, video { max-width: 100%; height: auto; display: block; }
+      button, input, select, textarea { font: inherit; }
+      .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      [data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2), var(--color-paper-3)); }
+      [data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; max-width: none; }
+      [data-slot]:has(> img) { isolation: isolate; background: var(--color-paper); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+      [data-slot] > img { z-index: 0; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
+      [data-slot]:has(> img)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-ink); mix-blend-mode: lighten; pointer-events: none; }
+      [data-slot][data-kind="product"] { isolation: auto; background: var(--color-paper-2); }
+      [data-slot][data-kind="product"] > img { filter: none; mix-blend-mode: normal; z-index: 1; }
+      [data-slot][data-kind="product"]::before { content: none; }
+      @media (prefers-reduced-motion: reduce) {
+        *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      .site-header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+      .site-header.is-compact .brand-mark { transform: scale(0.92); }
+      .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-height: 72px; gap: var(--space-md); }
+      .brand-mark { display: flex; align-items: center; height: 40px; transform-origin: left center; transition: transform var(--dur-short) var(--ease-out); }
+      .brand-mark img { height: 40px; width: auto; }
+      .nav-desk { display: flex; gap: var(--space-lg); justify-content: center; }
+      .nav-desk a, .nav-mobile a { font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; }
+      .nav-desk a:hover, .nav-mobile a:hover { color: var(--color-ink); }
+      .header-end { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-sm); }
+      .nav-toggle { display: none; min-height: 48px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-ink); background: transparent; color: var(--color-ink); cursor: pointer; }
+      .nav-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+      .nav-mobile { display: none; flex-direction: column; gap: var(--space-sm); padding-block: 0 var(--space-lg); }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); background: var(--color-ink); color: var(--color-paper); font: 500 var(--text-md) / 1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+      .btn:hover { background: var(--color-ink-2); }
+      .btn:active { transform: translateY(1px); }
+      .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+      .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear, color var(--dur-short) linear; } }
+
+      .hero { min-height: 880px; display: grid; align-items: center; padding-block: var(--space-3xl); }
+      .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+      .hero-grid > * { min-width: 0; }
+      .hero-copy { min-width: 0; display: flex; flex-direction: column; gap: var(--space-lg); }
+      .hero-copy .lead { color: var(--color-ink-2); }
+      .hero-visual { min-width: 0; width: 100%; max-width: 100%; min-height: 560px; height: min(68svh, 640px); aspect-ratio: 4 / 3; overflow: clip; }
+
+      .section { padding-block: var(--section-gap); }
+      .section--tight { padding-block: var(--section-gap-s); }
+      .section--paper { background: var(--color-paper-2); }
+      .section--ink { background: var(--color-ink); color: var(--color-paper); }
+      .section--ink h2, .section--ink h3 { color: var(--color-paper); }
+      .section-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
+      .section-head .lead { color: var(--color-ink-2); }
+
+      .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+      .split > * { min-width: 0; }
+      .split--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+      .split-copy { min-width: 0; display: flex; flex-direction: column; gap: var(--space-lg); }
+      .split-copy .lead { color: var(--color-ink-2); }
+      .fact-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: var(--rule-hair) solid var(--color-rule); }
+      .fact-list li { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-md); }
+
+      .product-frame, .product-nav-shot, .product-ui-shot, .photo-frame, .hero-visual { position: relative; width: 100%; max-width: 100%; min-width: 0; overflow: clip; }
+      .product-stack { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); min-width: 0; }
+      .product-stack > * { min-width: 0; }
+      .product-nav-shot { min-height: 440px; aspect-ratio: 3 / 4; }
+      .product-ui-shot { min-height: 280px; aspect-ratio: 16 / 7; align-self: center; }
+      .photo-frame { min-height: 440px; aspect-ratio: 4 / 3; }
+
+      .service-rows { margin: 0; padding: 0; list-style: none; border-top: 3px double var(--color-rule-2); }
+      .service-rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+      .service-rows h3 { margin: 0; }
+      .service-rows p { margin: 0; color: var(--color-ink-2); max-width: 54ch; }
+
+      .statement { max-width: 18ch; font-size: var(--text-display-s); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.05; font-variation-settings: "opsz" var(--display-optical); }
+      .statement-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+      .solution-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-paper) 28%, transparent); }
+      .solution-points li { padding-top: var(--space-lg); min-height: 160px; }
+      .solution-points h3 { font-family: var(--font-body); font-size: var(--text-title); font-weight: 500; letter-spacing: 0; color: var(--color-paper); margin-bottom: var(--space-sm); }
+      .solution-points p { color: var(--color-paper); max-width: 45ch; opacity: 0.86; }
+
+      .index-list { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
+      .index-list li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+      .index-list h3 { margin: 0; }
+      .index-list p { margin: 0; color: var(--color-ink-2); }
+
+      .demo-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
+      .demo-facts { display: flex; flex-direction: column; gap: var(--space-lg); }
+      .demo-facts a { color: var(--color-ink); }
+      .signup { display: grid; gap: var(--space-md); }
+      .signup label { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+      .signup input, .signup select, .signup textarea { min-height: 48px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); outline: 2px solid transparent; outline-offset: 2px; }
+      .signup textarea { min-height: 120px; padding-block: var(--space-sm); resize: vertical; }
+      .signup input:focus-visible, .signup select:focus-visible, .signup textarea:focus-visible { outline-color: var(--color-focus); }
+      .signup input[aria-invalid], .signup select[aria-invalid], .signup textarea[aria-invalid] { border-color: var(--color-error); }
+      .signup__help { min-height: 1lh; font-size: var(--text-sm); color: var(--color-muted); }
+
+      .site-footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-3xl) var(--space-xl); }
+      .footer-mark img { height: 48px; width: auto; }
+      .footer-grid { display: grid; grid-template-columns: minmax(0, 4fr) repeat(4, minmax(0, 2fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); }
+      .footer-grid h3 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; color: var(--color-muted); margin-bottom: var(--space-sm); }
+      .footer-grid ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
+      .footer-grid a { text-decoration: none; color: var(--color-ink-2); font-size: var(--text-sm); }
+      .footer-grid a:hover { color: var(--color-ink); }
+      .colophon { margin-top: var(--space-3xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: space-between; font-size: var(--text-sm); color: var(--color-muted); }
+      .colophon a { color: var(--color-muted); }
+      .credits { max-width: 75ch; }
+
+      @media (max-width: 48rem) {
+        .header-inner { grid-template-columns: minmax(0, 1fr) auto; min-height: 64px; }
+        .nav-desk { display: none; }
+        .nav-toggle { display: inline-flex; align-items: center; }
+        .nav-mobile.is-open { display: flex; }
+        .hero-grid, .split, .split--flip, .section-head, .service-rows li, .statement-wrap, .index-list li, .demo-grid, .product-stack, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+        .hero { min-height: 0; padding-block: var(--space-lg); }
+        .hero-visual { height: auto; min-height: 220px; aspect-ratio: 16 / 10; }
+        .hero-visual, .product-frame, .photo-frame, .product-nav-shot { min-height: 220px; }
+        .header-end .btn { display: none; }
+        .brand-mark img { height: 32px; }
+        .nav-mobile .btn { align-self: start; }
+        .statement { max-width: none; }
+        .solution-points { grid-template-columns: minmax(0, 1fr); }
+        .solution-points li { min-height: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="top">
+      <header class="site-header" data-motion="header">
+        <div class="container header-inner">
+          <a class="brand-mark" href="#top" aria-label="MedBiz Pluse home">
+            <img src="public/logo.png" alt="MedBiz Pluse" width="180" height="48" />
+          </a>
+          <nav class="nav-desk" aria-label="Primary">
+            <a href="#products">Products</a>
+            <a href="#services">Services</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#about">About</a>
+            <a href="#resources">Resources</a>
+          </nav>
+          <div class="header-end">
+            <a class="btn" href="#demo">Book a demo</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          </div>
+        </div>
+        <nav id="mobile-nav" class="container nav-mobile" aria-label="Mobile">
+          <a href="#products">Products</a>
+          <a href="#services">Services</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#about">About</a>
+          <a href="#resources">Resources</a>
+          <a class="btn" href="#demo">Book a demo</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title" data-motion="hero">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <h1 id="hero-title" data-motion="hero-item">Healthcare growth from Sugar Land.</h1>
+              <p class="lead" data-motion="hero-item">We build Denzif, then the ads that fill the chairs.</p>
+              <div data-motion="hero-item">
+                <a class="btn" href="#demo">Book a demo</a>
+              </div>
+            </div>
+            <figure class="hero-visual" data-slot="hero" data-kind="product" data-alt="Denzif product site: complete dental clinic management software" data-motion="hero-item">
+              <img src="public/denzif/denzif-mark.png" width="2480" height="780" alt="Denzif, complete dental clinic management software for the United States" fetchpriority="high" />
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="products" aria-labelledby="products-title" data-motion="section">
+          <div class="container">
+            <div class="section-head">
+              <h2 id="products-title">Denzif runs the chair.</h2>
+              <p class="lead">Patients, chairs, USD billing, WhatsApp on the clinic number.</p>
+            </div>
+            <div class="split">
+              <div class="split-copy">
+                <ul class="fact-list">
+                  <li>Records and odontograms in one file</li>
+                  <li>Calendars that refuse a double booking</li>
+                  <li>$165 a month on denzif.com</li>
+                </ul>
+                <a href="https://denzif.com" target="_blank" rel="noreferrer">Open denzif.com</a>
+              </div>
+              <div class="product-stack">
+                <figure class="product-nav-shot" data-slot="denzif-nav" data-kind="product" data-alt="Denzif sidebar: appointments, patients, treatments, billing">
+                  <img src="public/denzif/denzif-nav.png" width="420" height="720" alt="Denzif clinic modules: dashboard, appointments, patients, treatments, reports, billing" loading="lazy" />
+                </figure>
+                <figure class="product-ui-shot" data-slot="denzif-ui" data-kind="product" data-alt="Denzif live financials board from the product">
+                  <img src="public/denzif/denzif-ui.png" width="2320" height="380" alt="Denzif clinic board with appointment and billing tiles" loading="lazy" />
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--paper" id="services" aria-labelledby="services-title" data-motion="section">
+          <div class="container">
+            <div class="section-head">
+              <h2 id="services-title">What we do beside Denzif.</h2>
+              <p class="lead">Seven jobs for US clinics.</p>
+            </div>
+            <ol class="service-rows">
+              <li><h3>Clinic automation</h3><p>Reminders and follow-ups without a second spreadsheet.</p></li>
+              <li><h3>Custom software</h3><p>Tools that match the way the front desk already works.</p></li>
+              <li><h3>Website development</h3><p>Clinic sites that take the booking, not a dead brochure.</p></li>
+              <li><h3>Healthcare marketing</h3><p>Campaigns for the zip codes and procedures you want.</p></li>
+              <li><h3>UGC ads</h3><p>Short clinic films shot to run as ads.</p></li>
+              <li><h3>Content creation</h3><p>Pages and scripts in the language of the chair.</p></li>
+              <li><h3>SEO and growth</h3><p>Search pages for the treatments people type this week.</p></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section section--ink section--tight" id="solutions" aria-labelledby="solutions-title" data-motion="section">
+          <div class="container statement-wrap">
+            <h2 id="solutions-title" class="statement">Run the day. Fill tomorrow.</h2>
+            <ul class="solution-points">
+              <li><h3>Denzif</h3><p>The clinic OS: records, chairs, and USD billing.</p></li>
+              <li><h3>Automation</h3><p>Reminders and follow-ups that do not wait on a spreadsheet.</p></li>
+              <li><h3>Growth</h3><p>Ads, search, and sites that send the next visit.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="about" aria-labelledby="about-title" data-motion="section">
+          <div class="container split split--flip">
+            <figure class="photo-frame" data-slot="about" data-alt="Replace with a photograph of the MedBiz Pluse office or a clinic you serve">
+              <img src="public/photos/stethoscope-and-laptop-computer-nci-vol-9713-300-1920.jpg" width="1920" height="1280" alt="Hands typing on a laptop with a stethoscope on the desk" loading="lazy" />
+            </figure>
+            <div class="split-copy">
+              <h2 id="about-title">Voss Road, then the States.</h2>
+              <p class="lead">MedBiz Pluse is in Sugar Land, Texas. Dental, medical, and specialty clinics, one partner.</p>
+              <p>Office #04, 15500 Voss Rd, Sugar Land, TX 77498.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--paper" id="resources" aria-labelledby="resources-title" data-motion="section">
+          <div class="container">
+            <div class="section-head">
+              <h2 id="resources-title">What leaves the studio.</h2>
+              <p class="lead">Work types. Names wait until you send them.</p>
+            </div>
+            <ul class="index-list">
+              <li><h3>UGC ads</h3><p>Clips shot in the practice, cut for paid social.</p></li>
+              <li><h3>Clinic sites</h3><p>Pages that name the treatments and take the call.</p></li>
+              <li><h3>Search pages</h3><p>SEO copy for the procedures people search this week.</p></li>
+              <li><h3>Chair-side scripts</h3><p>Reminders and follow-ups the front desk can send as written.</p></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="demo" aria-labelledby="demo-title" data-motion="section">
+          <div class="container demo-grid">
+            <div class="demo-facts">
+              <h2 id="demo-title">Book a walkthrough.</h2>
+              <p class="lead">Tell us the practice. We will set a time.</p>
+              <p>
+                <a href="mailto:info@medbizpluse.com">info@medbizpluse.com</a><br />
+                <a href="tel:+12527871035">+1 252 787 1035</a><br />
+                Office #04, 15500 Voss Rd, Sugar Land, TX 77498
+              </p>
+            </div>
+            <form class="signup" data-endpoint="" novalidate>
+              <label for="name">Name<input id="name" name="name" type="text" autocomplete="name" required /></label>
+              <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required /></label>
+              <label for="phone">Phone<input id="phone" name="phone" type="tel" autocomplete="tel" /></label>
+              <label for="practice">
+                Practice type
+                <select id="practice" name="practice">
+                  <option value="dental" selected>Dental</option>
+                  <option value="medical">Medical</option>
+                  <option value="specialty">Specialty</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label for="message">What should we cover<textarea id="message" name="message" rows="4"></textarea></label>
+              <button class="btn" type="submit">Book a demo</button>
+              <p class="signup__help" id="demo-help" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <a class="footer-mark" href="#top" aria-label="MedBiz Pluse home">
+            <img src="public/logo.png" alt="MedBiz Pluse" width="220" height="58" />
+          </a>
+          <div class="footer-grid">
+            <div>
+              <p>Healthcare technology and marketing for clinics in the United States.</p>
+            </div>
+            <div>
+              <h3>Products</h3>
+              <ul>
+                <li><a href="#products">Denzif</a></li>
+                <li><a href="https://denzif.com" target="_blank" rel="noreferrer">denzif.com</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Services</h3>
+              <ul>
+                <li><a href="#services">Automation</a></li>
+                <li><a href="#services">Marketing</a></li>
+                <li><a href="#services">Websites</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Resources</h3>
+              <ul>
+                <li><a href="#resources">What we make</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Company</h3>
+              <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#demo">Book a demo</a></li>
+                <li><a href="mailto:info@medbizpluse.com">Email</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="colophon">
+            <p>© 2026 MedBiz Pluse. Sugar Land, Texas.</p>
+            <p class="credits" data-credits>
+              Photographs:
+              <a href="https://commons.wikimedia.org/wiki/File:Stethoscope_and_Laptop_Computer_-_Nci-vol-9713-300.jpg">Daniel Sone</a>
+              (Public domain, Wikimedia Commons)
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script>
+      (function () {
+        var toggle = document.querySelector('.nav-toggle')
+        var mobile = document.getElementById('mobile-nav')
+        if (toggle && mobile) {
+          toggle.addEventListener('click', function () {
+            var open = mobile.classList.toggle('is-open')
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false')
+          })
+          mobile.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              mobile.classList.remove('is-open')
+              toggle.setAttribute('aria-expanded', 'false')
+            })
+          })
+        }
+
+        var form = document.querySelector('form.signup')
+        if (form) {
+          form.addEventListener('submit', function (event) {
+            event.preventDefault()
+            var email = form.elements.email
+            var help = document.getElementById('demo-help')
+            var ok = form.checkValidity()
+            Array.from(form.elements).forEach(function (el) {
+              if (el.name) el.toggleAttribute('aria-invalid', !el.checkValidity())
+            })
+            if (!ok) {
+              if (email) email.setAttribute('aria-describedby', 'demo-help')
+              if (help) help.textContent = 'That address looks incomplete. Write it as name@example.com.'
+              if (email) email.focus()
+              return
+            }
+            if (help) help.textContent = 'Nothing was sent: this form is not connected yet.'
+          })
+        }
+
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (reduce || typeof gsap === 'undefined') return
+        gsap.registerPlugin(ScrollTrigger)
+
+        var heroItems = document.querySelectorAll('[data-motion="hero-item"]')
+        if (heroItems.length) {
+          gsap.from(heroItems, { opacity: 0, y: 8, duration: 0.6, stagger: 0.08, ease: 'power2.out' })
+        }
+        gsap.utils.toArray('[data-motion="section"]').forEach(function (el) {
+          gsap.from(el, {
+            opacity: 0,
+            y: 8,
+            duration: 0.42,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+          })
+        })
+        var header = document.querySelector('[data-motion="header"]')
+        var onScroll = function () {
+          if (!header) return
+          header.classList.toggle('is-compact', window.scrollY > 24)
+        }
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+      })()
+    </script>
+  </body>
+</html>
