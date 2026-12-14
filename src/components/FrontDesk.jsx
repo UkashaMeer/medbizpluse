@@ -49,7 +49,7 @@ export default function FrontDesk() {
           {moments.map(({ time, title }) => <li key={time}><time>{time}</time>{title}</li>)}
         </ol>
       </div>
-      <div className="desk-stack">
+      <div className="desk-stack" style={{ '--steps': moments.length }}>
         {moments.map(({ time, Icon, title, copy, Preview }, i) =>
           <article className="desk-card" key={time} style={{ '--step': i }}>
             <div className="desk-time"><Icon/>{time}<span>0{i + 1} / 03</span></div>

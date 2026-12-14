@@ -23,13 +23,20 @@
 .desk-intro time { font-variant-numeric: tabular-nums; font-size: 14px }
 .desk-intro li.active { color: white; border-color: var(--mint) }
 .desk-intro .active time { color: var(--mint) }
-.desk-stack { padding-bottom: 7svh }
-.desk-card {
-  position: sticky; top: calc(105px + var(--step) * 17px);
-  padding: clamp(24px,2.8vw,44px); border-radius: 24px; color: var(--ink); background: white;
-  box-shadow: 0 -1px 0 #08372f1a, 0 18px 48px #001e193b; transform-origin: center top;
+.desk-stack {
+  --stack-top: clamp(94px, 13svh, 158px);
+  --ledge: 54px;
+  display: grid; grid-template-rows: repeat(var(--steps), 1fr) auto; gap: 14svh;
 }
-.desk-card + .desk-card { margin-top: clamp(48px,11svh,110px) }
+/* Leave room to read the completed stack before the section scrolls away. */
+.desk-stack::after { content: ''; height: 12svh }
+.desk-intro { top: clamp(94px, 13svh, 158px) }
+.desk-card {
+  position: sticky; top: calc(var(--stack-top) + var(--step) * var(--ledge));
+  z-index: var(--step);
+  padding: 18px clamp(24px,2.8vw,44px) 28px; border-radius: 24px; color: var(--ink); background: white;
+  box-shadow: 0 -1px 0 #08372f1a, 0 -5px 18px #00312812, 0 18px 48px #001e193b; transform-origin: center top;
+}
 .desk-card h3 { font-size: clamp(25px,2.2vw,34px); margin: 20px 0 10px }
 .desk-card p { font-size: 16px; max-width: 52ch }
 .desk-time, .desk-demo :is(.call-log,.availability,.visit,.sent), .visit small {
@@ -225,7 +232,7 @@ figcaption { margin-top: 28px; font-size: 15px; color: var(--green); font-weight
   .desk-layout, .process, .faq { gap: 5% }
   .desk-intro li { gap: 12px; font-size: 15px }
   .desk-demo { padding-inline: 16px }
-  .desk-card { padding: 24px }
+  .desk-card { padding: 18px 24px 24px }
   .offers, .service-grid { gap: 12px }
   .service-body { padding-inline: 10px }
   .footer-links { grid-template-columns: 1.1fr 1fr .75fr 1fr; gap: 18px }
@@ -255,9 +262,8 @@ figcaption { margin-top: 28px; font-size: 15px; color: var(--green); font-weight
   .desk-intro, .process-intro { position: static }
   .desk-intro ol { display: none }
   .desk-intro p { margin-top: 14px }
-  .desk-stack { padding-bottom: 0 }
-  .desk-card { top: calc(85px + var(--step) * 12px); border-radius: 18px }
-  .desk-card + .desk-card { margin-top: 42px }
+  .desk-stack { --stack-top: 86px; --ledge: 50px; gap: 12svh }
+  .desk-card { border-radius: 18px; padding-top: 16px }
   .desk-card p, .phase-list p { font-size: 15px }
   .desk-demo { padding: 14px; gap: 10px; min-height: 228px; margin-top: 16px }
   .phase-image { height: 260px; margin-top: 22px }
@@ -296,8 +302,17 @@ figcaption { margin-top: 28px; font-size: 15px; color: var(--green); font-weight
   .billing button { padding-inline: 10px; font-size: 13px }
   .footer-links { gap: 28px 10px }
 }
+@media (max-height: 740px) {
+  .desk-stack { --ledge: 18px }
+  .desk-card { padding-block: 16px }
+  .desk-card h3 { margin-top: 12px }
+  .desk-demo { margin-top: 14px; min-height: 0; padding-block: 14px }
+}
 @media (max-height: 690px), (prefers-reduced-motion: reduce) {
-  .desk-intro, .desk-card, .process-intro { position: static }
-  .desk-stack { padding-bottom: 0 }
-  .desk-card + .desk-card { margin-top: 24px }
+  .process-intro { position: static }
+}
+@media (max-height: 599px), (prefers-reduced-motion: reduce) {
+  .desk-intro, .desk-card { position: static }
+  .desk-stack { grid-template-rows: none; gap: 24px }
+  .desk-stack::after { display: none }
 }

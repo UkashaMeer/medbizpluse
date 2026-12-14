@@ -27,7 +27,7 @@ export function usePageMotion(rootRef) {
     const motion = gsap.matchMedia()
     motion.add({
       animate: '(prefers-reduced-motion: no-preference)',
-      stack: '(min-height: 691px)',
+      stack: '(min-height: 600px)',
       wide: '(min-width: 761px)',
     }, ({ conditions }) => {
       if (!conditions.animate) return
@@ -55,16 +55,33 @@ export function usePageMotion(rootRef) {
           })
         })
       }
-      follow(cards, times, 'top 53%')
       follow(phases, photos, 'top 48%')
 
       if (conditions.stack) {
-        cards.slice(1).forEach((next, i) => {
-          gsap.to(cards[i], {
-            scale: .955, backgroundColor: '#bee2d9', ease: 'none',
-            scrollTrigger: { trigger: next, start: 'top 76%', end: 'top 24%', scrub: true },
-          })
+        // Measure from the grid so a refresh mid-stack ignores sticky positions.
+        const stack = root.querySelector('.desk-stack')
+        const travel = () => cards[0].offsetHeight + parseFloat(getComputedStyle(stack).rowGap)
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: stack,
+            start: () => 'top ' + getComputedStyle(cards[0]).top,
+            end: () => 'top+=' + travel() * (cards.length - 1) + ' ' + getComputedStyle(cards.at(-1)).top,
+            scrub: true,
+          },
         })
+        cards.slice(1).forEach((_, i) => {
+          timeline.to(cards.slice(0, i + 1), {
+            scale: '-=0.055', backgroundColor: index => index === i ? '#d9f4eb' : '#bce5db',
+            duration: .8, ease: 'power1.inOut',
+          }, i + .2)
+        })
+        timeline.eventCallback('onUpdate', () => {
+          const current = Math.round(timeline.time())
+          times.forEach((time, i) => time.classList.toggle('active', i === current))
+        })
+        times[0].classList.add('active')
+      } else {
+        follow(cards, times, 'top 53%')
       }
       if (conditions.wide) {
         gsap.to('.scenery img', {
