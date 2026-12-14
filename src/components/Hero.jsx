@@ -1,10 +1,10 @@
-import { ArrowDown, ArrowUpRight, CalendarDays, Check, CheckCheck, ChevronLeft, ChevronRight, MessageSquareText, PhoneIncoming } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, CalendarDays, Check, CheckCheck, MessageSquareText, PhoneIncoming } from 'lucide-react'
 
 function Schedule() {
   return <div className="schedule">
     <div className="schedule-top">
       <CalendarDays/><strong>Thursday, May 14</strong>
-      <ChevronLeft/><ChevronRight/>
+      <small>AM schedule</small>
     </div>
     <div className="week">
       {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, i) =>
@@ -35,8 +35,8 @@ function ActivityPreview() {
     <Schedule/>
     <div className="message-preview">
       <div className="preview-label"><MessageSquareText/>Confirmation<small>8:49</small></div>
-      <div className="preview-status">Waiting for booking</div>
-      <div className="preview-bubble">See you Thursday at 10 AM! <CheckCheck/></div>
+      <div className="preview-status">Waiting for booking…</div>
+      <div className="preview-bubble">See you Thu at 10 AM! <CheckCheck/></div>
     </div>
   </div>
 }

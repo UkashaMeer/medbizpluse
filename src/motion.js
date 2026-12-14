@@ -12,6 +12,18 @@ export function usePageMotion(rootRef) {
     compact()
     window.addEventListener('scroll', compact, { passive: true })
 
+    // Keep section navigation available even with reduced motion.
+    const sections = Array.from(header.querySelectorAll('.nav > a[href^="#"], [data-section]'), link =>
+      ScrollTrigger.create({
+        trigger: link.dataset.section ? '#' + link.dataset.section : link.hash,
+        start: 'top 26%', end: 'bottom 26%',
+        onToggle: ({ isActive }) => {
+          if (isActive) link.setAttribute('aria-current', 'location')
+          else link.removeAttribute('aria-current')
+        },
+      })
+    )
+
     const motion = gsap.matchMedia()
     motion.add({
       animate: '(prefers-reduced-motion: no-preference)',
@@ -85,6 +97,7 @@ export function usePageMotion(rootRef) {
     return () => {
       observer.disconnect()
       window.removeEventListener('scroll', compact)
+      sections.forEach(trigger => trigger.kill())
       motion.revert()
     }
   }, [rootRef])

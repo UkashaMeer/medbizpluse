@@ -125,12 +125,10 @@
 /* More distinct pricing plans, still in the practice palette */
 .offers article { position: relative; transition: transform .28s,box-shadow .28s,border-color .28s }
 .offers article:hover { transform: translateY(-5px); box-shadow: 0 20px 46px #07483f18 }
-.offers article:nth-child(2)::before {
-  content: 'MOST POPULAR'; position: absolute; z-index: 2; top: 18px; right: 20px;
-  padding: 7px 10px; border-radius: 9px; color: var(--deep); background: var(--mint);
-  font-size: 10px; font-weight: 750; letter-spacing: .075em;
+.offers article:nth-child(2) h3::after {
+  content: 'Most popular'; margin-left: auto; padding: 6px 9px; border-radius: 20px;
+  color: var(--deep); background: var(--mint); font-size: 11px; font-weight: 650; letter-spacing: 0;
 }
-.plan-top { min-height: 355px }
 .offers article:nth-child(2) .inclusions li { color: #345852 }
 .offers article:nth-child(2) .inclusions svg { color: #008d70 }
 .plan-top .price strong { font-variant-numeric: tabular-nums; transition: transform .25s }
@@ -138,11 +136,6 @@
 .inclusions ul { gap: 17px }
 .pricing-note { padding: 18px 20px; background: var(--wash); border-radius: 12px }
 
-@media (max-width: 920px) {
-  .plan-top { min-height: 0 }
-}
 @media (max-width: 680px) {
-  .offers article:nth-child(2)::before { top: 16px; right: 16px }
-  .plan-top { padding-top: 55px }
   .pricing-note { padding: 16px }
 }

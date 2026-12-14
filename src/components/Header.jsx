@@ -50,7 +50,7 @@ export default function Header({ consult, services }) {
       <nav id="navigation" className="nav" aria-label="Main">
         <a href="#solutions">Front desk</a>
         <div className="nav-services">
-          <button ref={serviceToggle} aria-expanded={dropdown} aria-controls="service-list"
+          <button data-section="services" ref={serviceToggle} aria-expanded={dropdown} aria-controls="service-list"
             onClick={() => setDropdown(!dropdown)}>Services <ChevronDown size={15}/></button>
           <div hidden={!dropdown} id="service-list">
             <div className="menu-intro">

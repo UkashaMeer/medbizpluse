@@ -13,7 +13,7 @@
   color: var(--ink);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
   scroll-behavior: smooth;
 }
 * { box-sizing: border-box }
@@ -56,12 +56,12 @@ p { font-size: clamp(16px,1.19vw,18px); line-height: 1.55; color: var(--copy); l
 .header { position: fixed; z-index: 20; inset: 0 0 auto; transition: background-color .25s, box-shadow .25s }
 .nav-shell {
   max-width: 1390px; width: min(calc(100% - 2 * var(--gutter)), 1390px);
-  min-height: 92px; position: relative; display: flex; justify-content: space-between;
+  min-height: 72px; position: relative; display: flex; justify-content: space-between;
   gap: 20px; align-items: center; transition: min-height .25s;
 }
 .logo { width: 148px; margin-left: -8px }
 .logo img { width: 100%; height: auto }
-.nav { display: flex; gap: clamp(18px,2.3vw,42px); align-items: center }
+.nav { display: flex; gap: clamp(16px,2.1vw,38px); align-items: center }
 .nav, .header .btn { font-size: 14px; font-weight: 590; letter-spacing: -.016em }
 .nav button, .nav a { display: flex; align-items: center; gap: 6px; padding: 12px 0; transition: color .2s, background .2s }
 .nav button:hover, .nav a:hover, .nav button[aria-expanded=true] { color: var(--green) }
@@ -71,10 +71,30 @@ p { font-size: clamp(16px,1.19vw,18px); line-height: 1.55; color: var(--copy); l
 .nav button[aria-expanded=true] svg { transform: rotate(180deg) }
 .header .btn { min-height: 44px; padding-inline: 18px }
 .menu { display: none }
-.header.compact, .header[data-open=true], .header:has(#service-list:not([hidden])) {
-  background: #fffffff5; box-shadow: 0 1px 0 #143f351a; backdrop-filter: blur(16px)
+@media (max-width: 1024px) {
+  .header.compact, .header[data-open=true] {
+    background: #fffffff5; box-shadow: 0 1px 0 #143f351a; backdrop-filter: blur(16px)
+  }
 }
-.compact .nav-shell { min-height: 74px }
+@media (min-width: 1025px) {
+  .header { padding-top: 16px; transition: padding .25s }
+  .header.compact { padding-top: 8px }
+  .nav-shell {
+    width: min(94%,1350px); padding: 0 14px 0 26px;
+    background: #ffffffc9; backdrop-filter: blur(20px);
+    border: 1px solid #fff; border-radius: 22px;
+    box-shadow: 0 8px 32px #15453c0d, 0 1px 3px #15453c0d;
+    transition: min-height .25s, background .25s, box-shadow .25s;
+  }
+  .compact .nav-shell { min-height: 64px; background: #fffffff5; box-shadow: var(--shadow) }
+  .nav .nav-denzif { border-left: 1px solid #007c6533; padding: 3px 0 3px 1.6vw }
+  .nav > a, .nav-services > button { position: relative }
+  .nav [aria-current]::after {
+    content: ''; position: absolute; inset: auto 0 3px; height: 2px;
+    border-radius: 2px; background: var(--green);
+  }
+}
+.nav [aria-current] { color: var(--green) }
 #service-list:not([hidden]) {
   display: grid; grid-template-columns: 1fr 2.35fr 1.05fr; gap: 20px;
   position: absolute; inset: calc(100% + 10px) 0 auto; padding: 22px; border-radius: 20px;
@@ -98,7 +118,7 @@ p { font-size: clamp(16px,1.19vw,18px); line-height: 1.55; color: var(--copy); l
 .hero {
   isolation: isolate; position: relative; overflow: clip; text-align: center;
   min-height: clamp(790px,100svh,1060px); display: flex; flex-direction: column; align-items: center;
-  padding: clamp(135px,16svh,198px) 0 clamp(45px,6svh,80px);
+  padding: clamp(132px,16.6svh,198px) 0 clamp(45px,6svh,80px);
 }
 .scenery, .scenery::after { position: absolute; inset: 0; z-index: -1 }
 .scenery { background: #e1f6f4 }
@@ -113,15 +133,16 @@ h1 { font-size: clamp(60px, min(6.45vw,10svh),108px); letter-spacing: -.058em; l
 .hero p { font-size: clamp(18px,1.36vw,21px); max-width: 32em; margin: 22px auto 0; line-height: 1.48; text-wrap: balance; color: #345852 }
 .actions { display: flex; justify-content: center; gap: 12px; margin-top: 29px }
 .hero-stage {
-  position: relative; width: min(920px,92%); margin-block: auto; padding-top: clamp(46px,6svh,82px);
-  display: grid; justify-items: center; text-align: left; letter-spacing: -.018em; font-size: 14px;
+  position: relative; width: min(1000px,94%); margin-block: auto; padding-top: clamp(46px,6svh,82px);
+  display: grid; grid-template-columns: 26% 36% 26%; justify-content: space-between; align-items: center; text-align: left; letter-spacing: -.018em; font-size: 14px;
   animation: rise .8s .15s both;
 }
 .hero-stage > div {
-  background: #fffffff5; border: 1px solid white; border-radius: 18px; padding: 18px;
+  background: linear-gradient(145deg,white,#f8fffcf5); border: 1px solid white; border-radius: 20px; padding: 18px;
   box-shadow: 0 14px 50px -12px #083e3540, 0 0 0 5px #ffffff54; backdrop-filter: blur(16px);
 }
-.schedule { width: 38%; min-width: 300px; max-width: 345px }
+.schedule-top small { color: var(--copy); font-weight: 500; font-size: 11px }
+.schedule-top strong { font-size: 15px }
 .schedule-top, .preview-label, .slot, .slot div, .preview-bubble { display: flex; align-items: center; gap: 9px }
 .schedule-top svg, .preview-label svg { color: var(--green); width: 18px }
 .schedule-top strong { margin-right: auto; font-weight: 640 }
@@ -137,15 +158,26 @@ h1 { font-size: clamp(60px, min(6.45vw,10svh),108px); letter-spacing: -.058em; l
 .new-slot small { position: absolute; left: 64px; color: var(--copy); font-size: 12px }
 .new-slot div { position: relative; background: #d3f8e9; border-color: #00ae85; color: #006850; animation: reserve 7s infinite }
 .new-slot svg { width: 16px; stroke-width: 2.5 }
-.call-preview, .message-preview { position: absolute; width: 28%; max-width: 246px }
-.call-preview { left: 0; top: 31% }
-.message-preview { right: 0; bottom: 13% }
-.preview-label { font-size: 13px; font-weight: 610 }
+.call-preview, .message-preview { position: relative }
+@media (min-width: 711px) {
+  .call-preview { transform: translateY(-24px) }
+  .message-preview { transform: translateY(24px) }
+  .call-preview::after, .message-preview::before {
+    content: ''; position: absolute; top: 50%; width: 24%; height: 4px;
+    background: radial-gradient(circle, var(--green) 1.5px, transparent 2px) 0 50% / 9px 4px;
+    filter: drop-shadow(0 0 2px white); animation: transmit 1.2s linear infinite;
+  }
+  .call-preview::after { left: 100% }
+  .message-preview::before { right: 100% }
+}
+@keyframes transmit { to { background-position: 9px 50% } }
+.preview-label { font-size: 14px; font-weight: 610 }
+.preview-label svg { width: 30px; height: 30px; padding: 6px; background: #d9f7ed; border-radius: 10px }
 .preview-label small { margin-left: auto; font-weight: 480; color: var(--copy) }
 .waveform { display: flex; height: 35px; align-items: center; justify-content: space-between; margin-top: 14px; gap: 2px }
 .waveform i { width: 3px; border-radius: 2px; background: #00a581; animation: meter .85s ease-in-out infinite alternate }
 .preview-status { position: absolute; bottom: 28%; transform: translateY(50%); font-size: 12px; color: var(--copy); opacity: 0; animation: pending 7s infinite }
-.preview-bubble { position: relative; background: var(--wash); padding: 9px; border-radius: 9px 9px 2px 9px; font-size: 12px; margin-top: 12px; justify-content: space-between; animation: sent 7s infinite }
+.preview-bubble { position: relative; text-wrap: balance; background: var(--wash); padding: 9px; border-radius: 9px 9px 2px 9px; font-size: 12px; margin-top: 12px; justify-content: space-between; animation: sent 7s infinite }
 .preview-bubble svg { width: 16px; color: var(--green) }
 
 
@@ -163,7 +195,7 @@ h1 { font-size: clamp(60px, min(6.45vw,10svh),108px); letter-spacing: -.058em; l
   .preview-bubble { font-size: 11px }
   .scenery img { height: 85%; position: absolute; bottom: 0; mask-image: linear-gradient(transparent,black 27%) }
 }
-@media (max-width: 920px) {
+@media (max-width: 1024px) {
   .nav-shell, .compact .nav-shell { min-height: 74px; gap: 14px }
   .header .btn { margin-left: auto; min-height: 40px; padding: 0 16px; font-size: 13px }
   .menu { display: inline-flex; height: 42px; width: 36px; order: 2 }
@@ -175,13 +207,16 @@ h1 { font-size: clamp(60px, min(6.45vw,10svh),108px); letter-spacing: -.058em; l
   #service-list a { font-size: 14px; padding: 10px }
   .nav .menu-feature { display: none }
   .logo { width: 130px }
+}
+@media (max-width: 920px) {
   .hero { padding-top: 128px; min-height: clamp(740px,92svh,920px) }
   h1 { font-size: 8vw }
   .hero p { max-width: 27em }
   .scenery img { height: 66%; mask-image: linear-gradient(transparent,black 37%) }
-  .hero-stage { width: 95% }
-  .call-preview, .message-preview { width: 26% }
+  .hero-stage { width: 95%; grid-template-columns: 26% 41% 26% }
+  .call-preview::after, .message-preview::before { width: 14% }
   .preview-label small { display: none }
+  .preview-label svg { width: 24px; height: 24px; padding: 4px }
 }
 @media (max-width: 710px) {
   :root { --gutter: 5.2vw }
@@ -191,20 +226,20 @@ h1 { font-size: clamp(60px, min(6.45vw,10svh),108px); letter-spacing: -.058em; l
   .menu-links { grid-template-columns: 1fr; gap: 5px }
   .logo { width: 114px; margin-left: -6px }
   .hero { min-height: clamp(720px,96svh,900px); padding: clamp(110px,14svh,145px) 0 55px }
-  h1 { font-size: 9.05vw; line-height: 1.07 }
+  h1 { font-size: 9.8vw; line-height: 1.07 }
   .hero-copy { padding: 0 10px }
   .hero p { font-size: 16px; margin-top: 18px; max-width: 23em; padding-inline: 5px }
   .actions { gap: 8px; margin-top: 23px }
   .actions .btn { font-size: 13px; min-height: 46px; padding: 0 13px; gap: 6px }
   .actions svg { width: 16px }
   .scenery img { height: 54%; width: 126%; max-width: none; left: -13%; mask-image: linear-gradient(transparent,black 33%) }
-  .hero-stage { width: min(94%,455px); padding: 40px 0 56px }
-  .schedule { min-width: 0; width: 80% }
-  .hero-stage .call-preview, .hero-stage .message-preview { top: auto; bottom: 0; width: 48.5%; padding: 10px; border-radius: 12px; box-shadow: var(--shadow); z-index: 1 }
+  .hero-stage { width: min(92%,455px); padding: 36px 0 0; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 10px; align-items: stretch }
+  .schedule { grid-column: 1/-1; grid-row: 1; width: min(90%,330px); justify-self: center }
+  .hero-stage .call-preview, .hero-stage .message-preview { padding: 10px; border-radius: 12px; box-shadow: var(--shadow); z-index: 1 }
   .preview-label { font-size: 11px; gap: 5px }
-  .preview-label svg { width: 15px }
-  .waveform { gap: 1px; margin-top: 6px; height: 29px }
-  .preview-bubble { padding: 3px 5px; font-size: 10px; margin-top: 5px; min-height: 29px; gap: 2px }
+  .preview-label svg { width: 20px; height: 20px; padding: 3px; border-radius: 6px }
+  .hero-stage .waveform { gap: 1px; margin-top: 6px; height: 29px }
+  .preview-bubble { padding: 3px 5px; font-size: 11px; margin-top: 5px; min-height: 29px; gap: 2px }
 
   h2 { font-size: clamp(34px, 8.2vw, 46px) }
 }
@@ -212,7 +247,9 @@ h1 { font-size: clamp(60px, min(6.45vw,10svh),108px); letter-spacing: -.058em; l
   .actions .btn { padding-inline: 11px; font-size: 12px }
   .actions svg, .header .btn svg, .long-label, .preview-bubble svg { display: none }
   .logo { width: 98px }
-  .hero-stage .schedule { width: 88% }
+  .hero-stage .schedule { width: 96% }
+  .preview-label { font-size: 10px }
+  .schedule-top small { display: none }
 }
 
 @media (prefers-reduced-motion: reduce) {
