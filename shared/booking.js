@@ -1,8 +1,16 @@
+import { catalog, plans, customTopic } from './catalog.js'
+
 export const topics = [
-  'General consultation', 'AI automation', 'Custom software', 'Website development',
-  'Local SEO', 'Marketing & paid ads',
-  'Essentials plan', 'Growth plan', 'Multi-location plan',
+  'General consultation', ...plans.map(plan => plan.topic), customTopic,
+  ...Object.values(catalog).map(service => service.title),
 ]
+
+export function validScope(topic, scope) {
+  if (scope === undefined) return true
+  const service = Object.values(catalog).find(item => item.title === topic)
+  return Boolean(service && Array.isArray(scope) && scope.length <= service.options.length &&
+    scope.every(option => service.options.includes(option)))
+}
 
 export const schedule = {
   timeZone: 'America/Chicago',

@@ -1,51 +1,41 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Check, PanelsTopLeft, TrendingUp } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, CalendarRange, Check } from 'lucide-react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { plans, customTopic } from '../../shared/catalog'
 
-// Illustrative US rates. Replace with approved rates before launch.
-const offers = [
-  { name: 'Essentials', monthly: 450, Icon: PanelsTopLeft, copy: 'For a single office getting found online.',
-    items: ['Website hosting and updates', 'Google Business Profile management', 'Local search optimization', 'Monthly traffic report'] },
-  { name: 'Growth', monthly: 900, Icon: TrendingUp, copy: 'For teams turning more inquiries into visits.',
-    items: ['Search and social ad management', 'Campaign landing pages', 'Missed call text follow-up', 'Appointment request tracking'] },
-  { name: 'Multi-location', monthly: 1800, Icon: Building2, copy: 'For teams coordinating several offices.',
-    items: ['Up to three practice locations', 'Local pages for each office', 'Location-based inquiry routing', 'Reporting across offices'] },
-]
 const usd = amount => '$' + amount.toLocaleString('en-US')
+const savings = usd(plans[0].amount * 12 - plans[1].amount)
 
-export function Pricing({ onContact }) {
-  const [annual, setAnnual] = useState(false)
+export function Pricing({ onContact, standalone = false }) {
+  const Title = standalone ? 'h1' : 'h2'
   return <section id="pricing" className="wrap band" aria-labelledby="pricing-title">
     <div className="section-heading" data-reveal>
       <div>
-        <h2 id="pricing-title">Plans and <em>pricing</em></h2>
-        <p>Sample rates in USD. We’ll confirm the scope and price on your call.</p>
+        <Title id="pricing-title">Denzif <em>pricing</em></Title>
+        <p>Dental practice management software. Choose how often you pay, in USD.</p>
       </div>
-      <div className="billing" role="group" aria-label="Billing frequency">
-        <button aria-pressed={!annual} onClick={() => setAnnual(false)}>Monthly</button>
-        <button aria-pressed={annual} onClick={() => setAnnual(true)}>Yearly <span>Save 2 months</span></button>
-      </div>
+      <a className="text-link" href="/denzif">Explore Denzif features <ArrowUpRight/></a>
     </div>
     <div className="offers" data-reveal>
-      {offers.map(({ name, monthly, Icon, copy, items }, i) => <article key={name}>
+      {plans.map(({ name, amount, period, topic }, i) => <article key={name}>
         <div className="plan-top">
-          <h3><Icon/>{name}</h3>
-          <p>{copy}</p>
-          <div className="price" aria-live="polite">
-            <strong>{usd(annual ? monthly * 10 : monthly)}</strong> / {annual ? 'year' : 'month'}
-          </div>
-          <button className={i === 1 ? 'btn pearl' : 'btn primary'} aria-label={`Discuss the ${name} plan`}
-            onClick={() => onContact(name + ' plan')}>Discuss plan <ArrowUpRight/></button>
-        </div>
-        <div className="inclusions">
-          <strong>{i ? `Everything in ${offers[i - 1].name}, plus` : 'What’s included'}</strong>
-          <ul>{items.map(item => <li key={item}><Check/>{item}</li>)}</ul>
+          <h3>{i ? <CalendarRange/> : <CalendarDays/>}{name}</h3>
+          <p>{i ? 'Save ' + savings + ' compared with 12 monthly payments.' : 'Pay one month at a time.'}</p>
+          <div className="price"><strong>{usd(amount)}</strong> / {period}</div>
+          <button className={i ? 'btn pearl' : 'btn primary'} onClick={() => onContact(topic)}>
+            Discuss {name.toLowerCase()} plan <ArrowUpRight/>
+          </button>
         </div>
       </article>)}
     </div>
+    <div className="plan-features">
+      {['Appointments and recalls', 'Patient records and treatment plans', 'Invoicing and payment tracking'].map(item =>
+        <span key={item}><Check/>{item}</span>)}
+    </div>
+    <p className="plan-terms">Ask about AI phone service, messaging and insurance before choosing a plan. Availability depends on your plan, integrations and provider setup.</p>
     <div className="pricing-note">
-      <p>Ad spend, new website builds and custom software are priced separately.</p>
-      <button className="text-link" onClick={() => onContact('General consultation')}>Discuss a custom project <ArrowUpRight/></button>
+      <div><h3>Need a custom quotation?</h3><p>Tell us about your locations, integrations and team requirements.</p></div>
+      <button className="btn secondary" onClick={() => onContact(customTopic)}>Request a quote <ArrowUpRight/></button>
     </div>
   </section>
 }

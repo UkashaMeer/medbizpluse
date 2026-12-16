@@ -1,3 +1,4 @@
+import { catalog } from '../../shared/catalog'
 import { ArrowUpRight, CalendarDays, Check, CodeXml, Cross, Globe2, Inbox, MapPin, Megaphone, MessageSquareText, Search, Send, Workflow, MousePointer2, Clock3, Route } from 'lucide-react'
 
 function Website() {
@@ -51,30 +52,30 @@ function Marketing() {
 }
 
 export const services = [
-  { title: 'Website development', id: 'websites', Icon: Globe2, Art: Website, summary: 'Service pages and booking',
+  { id: 'websites', Icon: Globe2, Art: Website, summary: 'Service pages and booking',
     copy: 'Show patients who they’ll see, what to bring and how to request a visit from their phone.' },
-  { title: 'AI automation', id: 'automation', Icon: Workflow, Art: Automation, summary: 'Reminders and follow-up',
+  { id: 'automation', Icon: Workflow, Art: Automation, summary: 'Reminders and follow-up',
     copy: 'Follow up on missed calls, send reminders and route questions that need a person to the right team member.' },
-  { title: 'Custom software', id: 'software', Icon: CodeXml, Art: Software, summary: 'Staff portals and integrations',
+  { id: 'software', Icon: CodeXml, Art: Software, summary: 'Staff portals and integrations',
     copy: 'Track intake forms and referrals in a shared queue your staff can use across locations.' },
-  { title: 'Local SEO', id: 'seo', Icon: Search, Art: LocalSearch, summary: 'Maps and local search',
+  { id: 'seo', Icon: Search, Art: LocalSearch, summary: 'Maps and local search',
     copy: 'Help nearby patients find the right office with accurate listings, hours and location pages.' },
-  { title: 'Marketing & paid ads', id: 'marketing', Icon: Megaphone, Art: Marketing, summary: 'Search and social campaigns',
+  { id: 'marketing', Icon: Megaphone, Art: Marketing, summary: 'Search and social campaigns',
     copy: 'Connect ad spend to calls and appointment requests so you know which campaigns to keep.' },
-]
+].map(service => ({ ...service, ...catalog[service.id] }))
 
-export default function Services({ onContact }) {
+export default function Services() {
   return <section className="band wrap" id="services" aria-labelledby="services-title">
     <div className="section-heading" data-reveal>
       <h2 id="services-title">Practice <em>services</em></h2>
       <p>Start with a single task or connect the steps between a patient’s first search and their next visit.</p>
     </div>
     <div className="service-grid">
-      {services.map(({ title, id, Art, copy }) => <article key={id} id={id} data-reveal>
+      {services.map(({ title, id, Art, copy, path }) => <article key={id} id={id} data-reveal>
         <div className="service-art" aria-hidden="true"><Art/></div>
         <div className="service-body">
           <h3>{title}</h3><p>{copy}</p>
-          <button onClick={() => onContact(title)} aria-label={`Discuss ${title}`}><ArrowUpRight/></button>
+          <a href={path} aria-label={`Explore ${title}`}><ArrowUpRight/></a>
         </div>
       </article>)}
     </div>

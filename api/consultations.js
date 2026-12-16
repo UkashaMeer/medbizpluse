@@ -1,5 +1,5 @@
 import nodemailer from 'nodemailer'
-import { bookingWeeks, displayDate, displayTime, schedule, topics } from '../shared/booking.js'
+import { bookingWeeks, displayDate, displayTime, schedule, topics, validScope } from '../shared/booking.js'
 
 const MAX_BYTES = 4096
 const emailAddress = /^[^\s@<>,;:"\\]+@(?:[a-z\d-]+\.)+[a-z]{2,63}$/i
@@ -32,7 +32,8 @@ function makeMessage(data, from) {
       'New consultation request', '',
       `Requested time: ${when} • ${schedule.zoneLabel}`,
       `Duration: ${schedule.duration} minutes`,
-      `Topic: ${topic}`, '',
+      `Topic: ${topic}`,
+      ...(data.scope?.length ? ['Requested scope: ' + data.scope.join(', ')] : []), '',
       `Name: ${name.trim()}`,
       `Practice: ${practice.trim()}`,
       `Email: ${email.trim()}`,
@@ -80,7 +81,7 @@ export function createBookingHandler(env, createTransport = nodemailer.createTra
     if (!validText(data?.name, 100) || !validText(data.practice, 150) ||
         !validText(data.email, 254) || !emailAddress.test(data.email.trim()) ||
         (data.phone !== undefined && data.phone !== '' && (!validText(data.phone, 30) || !/^[+()\d .-]+$/.test(data.phone) || data.phone.replace(/\D/g, '').length < 7)) ||
-        !topics.includes(data.topic)) {
+        !topics.includes(data.topic) || !validScope(data.topic, data.scope)) {
       return reply(400, 'Please check your contact details and consultation topic.')
     }
     const day = bookingWeeks().flat().find(d => d.date === data.date)

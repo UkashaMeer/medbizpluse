@@ -35,17 +35,17 @@ export function Process({ consult }) {
   </section>
 }
 
-const questions = [
+const commonQuestions = [
   ['Who do you work with?', 'We work with medical and dental teams across the US, from independent offices to practices with multiple locations. Our team is based in Sugar Land, Texas.'],
   ['Can we start with just one service?', 'Yes. We can scope a single project, such as a website, a referral tracker or an appointment reminder workflow.'],
   ['Can we keep our current software?', 'We’ll review what your software supports and flag any limitations before proposing an integration or a replacement.'],
-  ['Does the monthly fee include ad spend?', 'No. The fee covers our work. You set a separate budget for ad platforms, and we agree on it before campaigns start.'],
+  ['Does Denzif pricing include marketing?', 'Denzif pricing covers dental practice software. We quote marketing separately, and you set a separate budget for ad platforms.'],
   ['Which messages can we automate?', 'You decide which reminders and routine replies go out automatically and which questions go straight to your staff.'],
   ['What should I bring to a consultation?', 'Bring a goal, a list of your current tools and one example of a task that takes too long. Leave out patient names and health information.'],
   ['What happens after I choose a time?', 'Our team will email you to confirm the time or suggest another opening. The calendar shows US Central Time.'],
 ]
 
-export function FAQ({ consult }) {
+export function FAQ({ consult, questions = commonQuestions }) {
   const [open, setOpen] = useState(0)
   return <section id="faq" className="band wrap faq" aria-labelledby="faq-heading">
     <div className="faq-intro">
@@ -77,15 +77,17 @@ export function Footer({ consult }) {
       </div>
       <div className="footer-links">
         <div>
-          <a className="footer-logo" href="#top"><span className="brand-mark"/>MedBiz Pluse</a>
+          <a className="footer-logo" href="/"><span className="brand-mark"/>MedBiz Pluse</a>
           <p>Healthcare software and marketing for US practices.</p>
         </div>
         <nav aria-label="Services"><strong>Services</strong>
-          {services.map(({ title, id }) => <a key={id} href={`#${id}`}>{title}</a>)}
+          {services.map(({ title, id, path }) => <a key={id} href={path}>{title}</a>)}
         </nav>
         <nav aria-label="Explore"><strong>Explore</strong>
-          <a href="#solutions">Front desk</a><a href="#about">Our process</a>
-          <a href="#pricing">Pricing</a><a href="#faq">FAQs</a>
+          <a href="/denzif">Denzif</a><a href="/about">About us</a>
+          <a href="/pricing">Pricing</a><a href="/services">All services</a>
+          <a href="/contact">Contact us</a><a href="/privacy-policy">Privacy policy</a>
+          <a href="/#faq">FAQs</a>
         </nav>
         <div>
           <strong>Get in touch</strong>

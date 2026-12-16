@@ -46,7 +46,7 @@ export default function Hero({ consult }) {
     <div className="scenery"><img src="/images/courtyard.jpg" alt="" fetchPriority="high"/></div>
     <div className="hero-copy">
       <h1 id="headline">More time for <em>patients.</em><br/>Less work at the desk.</h1>
-      <p>We build software, automate patient follow-up and run marketing campaigns for US medical and dental practices.</p>
+      <p>Explore Denzif dental practice software and our web, automation and marketing services for US practices.</p>
       <div className="actions">
         <button className="btn primary" onClick={consult}>Book a consultation <ArrowUpRight/></button>
         <a className="btn secondary" href="#services">Explore services <ArrowDown/></a>

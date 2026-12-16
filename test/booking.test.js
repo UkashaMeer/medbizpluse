@@ -6,10 +6,11 @@ import nodemailer from 'nodemailer'
 import { createBookingHandler } from '../api/consultations.js'
 import { bookingWeeks, displayTime } from '../shared/booking.js'
 
-const env = { SMTP_USER: 'office@example.org', SMTP_APP_PASSWORD: 'test-only' }
+const recipients = ['team@example.org', 'sales@example.org']
+const env = { BOOKING_TO: recipients.join(','), SMTP_USER: 'office@example.org', SMTP_APP_PASSWORD: 'test-only' }
 const form = {
   name: 'Jordan Lee', email: 'jordan@example.org', practice: 'Sample Dental', phone: '(555) 555-0123',
-  date: bookingWeeks()[1][0].date, time: '13:30', topic: 'Growth plan',
+  date: bookingWeeks()[1][0].date, time: '13:30', topic: 'Denzif monthly plan',
 }
 
 async function setup(t, config, sendMail) {
@@ -45,12 +46,12 @@ test('builds one email with the selected slot, fixed destination, and visitor re
     sent = options
     const { message } = await mail.sendMail(options)
     assert.match(message.toString(), /Reply-To: jordan@example.org/)
-    return { accepted: [env.SMTP_USER] }
+    return { accepted: recipients }
   })
   const response = await post({ ...form, to: 'other@example.org' })
   assert.equal(response.status, 200)
   assert.deepEqual(await response.json(), { ok: true })
-  assert.equal(sent.to.address, env.SMTP_USER)
+  assert.deepEqual(sent.to, recipients)
   for (const value of ['1:30 PM', 'Central Time', form.name, form.email, form.phone, form.practice, form.topic]) {
     assert.ok(sent.text.includes(value))
   }
@@ -82,9 +83,39 @@ test('returns a clear failure when unconfigured or rejected by SMTP', async t =>
 test('supports a separate inbox and limits repeated submissions', async t => {
   const inbox = 'team@example.org'
   const post = await setup(t, { ...env, BOOKING_TO: inbox }, async options => {
-    assert.equal(options.to.address, inbox)
+    assert.deepEqual(options.to, [inbox])
     return { accepted: [inbox] }
   })
   for (let i = 0; i < 5; i++) assert.equal((await post(form)).status, 200)
   assert.equal((await post(form)).status, 429)
+})
+
+test('accepts Denzif terms and quotations, rejects the retired packages', async t => {
+  const post = await setup(t, env, async () => ({ accepted: recipients }))
+  for (const topic of ['Denzif monthly plan', 'Denzif yearly plan', 'Denzif custom quotation']) {
+    assert.equal((await post({ ...form, topic })).status, 200)
+  }
+  for (const topic of ['Essentials plan', 'Growth plan', 'Multi-location plan']) {
+    assert.equal((await post({ ...form, topic })).status, 400)
+  }
+})
+
+test('only includes valid options for the requested service in a quote', async t => {
+  let sent
+  const post = await setup(t, env, async options => {
+    sent = options
+    return { accepted: recipients }
+  })
+  const quote = { ...form, topic: 'Local SEO', scope: ['Listing corrections', 'Review workflow'] }
+  assert.equal((await post({ ...quote, topic: 'AI automation' })).status, 400)
+  assert.equal((await post({ ...quote, scope: 'invalid' })).status, 400)
+  assert.equal((await post({ ...quote, scope: ['unknown'] })).status, 400)
+  assert.equal(sent, undefined)
+  assert.equal((await post(quote)).status, 200)
+  assert.match(sent.text, /Requested scope: Listing corrections, Review workflow/)
+})
+
+test('partial inbox delivery reports an error', async t => {
+  const post = await setup(t, env, async () => ({ accepted: [recipients[0]] }))
+  assert.equal((await post(form)).status, 502)
 })

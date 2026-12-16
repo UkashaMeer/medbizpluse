@@ -35,7 +35,7 @@ function DatePicker({ weeks, date, time, onChoose }) {
   </>
 }
 
-export default function Consultation({ topic, close }) {
+export default function Consultation({ topic, scope, close }) {
   const dialog = useRef(null)
   const title = useRef(null)
   const [weeks, setWeeks] = useState(bookingWeeks)
@@ -45,7 +45,7 @@ export default function Consultation({ topic, close }) {
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
   const [interest, setInterest] = useState(topic)
-  const plan = interest.endsWith(' plan')
+  const selected = interest === topic ? scope : undefined
 
   useEffect(() => {
     const node = dialog.current
@@ -74,7 +74,7 @@ export default function Consultation({ topic, close }) {
       const response = await fetch('/api/consultations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...details, date, time }),
+        body: JSON.stringify({ ...details, date, time, scope: selected }),
       })
       const result = await response.json()
       if (response.status === 409) {
@@ -104,7 +104,7 @@ export default function Consultation({ topic, close }) {
       <button className="close" aria-label="Close dialog" disabled={sending} onClick={close}><X/></button>
       <div className="booking-meta"><Clock3/>{schedule.duration} minutes {step !== 'sent' && <span>· Step {step === 'slot' ? 1 : 2} of 2</span>}</div>
       <h2 ref={title} tabIndex={-1} id="consultation-title">
-        {step === 'slot' ? (plan ? 'Discuss the ' + interest : 'Book a consultation') : step === 'details' ? 'Your contact details' : 'Request sent'}
+        {step === 'slot' ? (interest === 'General consultation' ? 'Book a consultation' : interest) : step === 'details' ? 'Your contact details' : 'Request sent'}
       </h2>
       {step === 'sent' ? <>
         <p>Thanks for getting in touch. Our team will email you to confirm your requested time or offer an alternative.</p>
@@ -126,7 +126,8 @@ export default function Consultation({ topic, close }) {
               {topics.map(value => <option key={value}>{value}</option>)}
             </select></label>
           </fieldset>
-          <p>Use business contact details only. Please leave out patient information.</p>
+          {selected?.length > 0 && <p>Requested scope · {selected.join(', ')}</p>}
+          <p>Use business details only. Leave out patient information. <a className="text-link" href="/privacy-policy" target="_blank" rel="noreferrer">Privacy policy</a></p>
         </form>
         {error && <div role="alert">{error} <a href="tel:+12527871035"><Phone/> (252) 787-1035</a></div>}
         <div className="booking-actions">

@@ -57,7 +57,7 @@ export function usePageMotion(rootRef) {
       }
       follow(phases, photos, 'top 48%')
 
-      if (conditions.stack) {
+      if (conditions.stack && cards.length) {
         // Measure from the grid so a refresh mid-stack ignores sticky positions.
         const stack = root.querySelector('.desk-stack')
         const travel = () => cards[0].offsetHeight + parseFloat(getComputedStyle(stack).rowGap)
@@ -83,7 +83,7 @@ export function usePageMotion(rootRef) {
       } else {
         follow(cards, times, 'top 53%')
       }
-      if (conditions.wide) {
+      if (conditions.wide && root.querySelector('.scenery')) {
         gsap.to('.scenery img', {
           yPercent: 6, ease: 'none',
           scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .5 },

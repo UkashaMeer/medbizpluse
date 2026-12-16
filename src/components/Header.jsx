@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 
 export function Logo() {
-  return <a href="#top" className="logo" aria-label="MedBiz Pluse home">
+  return <a href="/" className="logo" aria-label="MedBiz Pluse home">
     <img width="480" height="160" src="/logo-480.png" alt="MedBiz Pluse" />
   </a>
 }
 
-export default function Header({ consult, services }) {
+export default function Header({ consult, services, path }) {
   const [mobile, setMobile] = useState(false)
   const [dropdown, setDropdown] = useState(false)
   const header = useRef(null)
@@ -48,30 +48,29 @@ export default function Header({ consult, services }) {
         {mobile ? <X/> : <Menu/>}
       </button>
       <nav id="navigation" className="nav" aria-label="Main">
-        <a href="#solutions">Front desk</a>
+        <a href="/denzif" aria-current={path === '/denzif' ? 'page' : undefined}>Denzif</a>
         <div className="nav-services">
-          <button data-section="services" ref={serviceToggle} aria-expanded={dropdown} aria-controls="service-list"
+          <button data-section={path === '/' ? 'services' : undefined} aria-current={path.startsWith('/services') ? 'page' : undefined} ref={serviceToggle} aria-expanded={dropdown} aria-controls="service-list"
             onClick={() => setDropdown(!dropdown)}>Services <ChevronDown size={15}/></button>
           <div hidden={!dropdown} id="service-list">
             <div className="menu-intro">
               <strong>Practice services</strong>
               <p>Help patients find your office and make the next step easier for your staff.</p>
-              <a href="#services">All services <ArrowUpRight/></a>
+              <a href="/pricing">Denzif pricing <ArrowUpRight/></a>
             </div>
             <div className="menu-links">
-              {services.map(({ title, Icon, id, summary }) =>
-                <a key={id} href={`#${id}`}><Icon/><span>{title}<small>{summary}</small></span></a>)}
-              <a href="#pricing"><ArrowUpRight/><span>Compare plans<small>Pricing and what’s included</small></span></a>
+              {services.map(({ title, Icon, id, summary, path }) =>
+                <a key={id} href={path}><Icon/><span>{title}<small>{summary}</small></span></a>)}
+              <a href="/services"><ArrowUpRight/><span>All services<small>Compare project scopes</small></span></a>
             </div>
-            <a className="menu-feature" href="#solutions">
+            <a className="menu-feature" href="/#solutions">
               <img src="/images/dental.jpg" alt="Dental clinic treatment room"/>
               <span>From missed call to booked visit <ArrowUpRight/></span>
             </a>
           </div>
         </div>
-        <a href="#about">Our process</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQs</a>
+        {['/about', '/pricing', '/contact'].map((url, i) =>
+          <a key={url} href={url} aria-current={path === url ? 'page' : undefined}>{['About', 'Pricing', 'Contact us'][i]}</a>)}
         <a className="nav-denzif" href="https://denzif.com" target="_blank" rel="noreferrer">Visit Denzif <ArrowUpRight/></a>
       </nav>
       <button className="btn primary" aria-label="Book a consultation" onClick={() => { close(); consult() }}>
